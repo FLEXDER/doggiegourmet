@@ -4,7 +4,7 @@
    Se exportan para que los demás archivos del carrito las importen.
    ============================================================ */
 
-import { track } from './track';
+import { trackContact } from './track';
 
 export const CART_STORAGE_KEY = 'dg_cart_v1';
 export const CART_MIN_TOTAL = 500;
@@ -95,5 +95,5 @@ export const openWholesaleWhatsapp = function () {
     '¡Hola! Quiero información para pedidos al mayoreo de Doggie Gourmet.'
   );
   window.open(`https://wa.me/${CART_WHATSAPP}?text=${text}`, '_blank');
-  track('Contact', { content_name: 'Mayoreo' });
+  trackContact('Mayoreo');
 };
