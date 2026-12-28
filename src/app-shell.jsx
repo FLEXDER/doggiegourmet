@@ -448,6 +448,9 @@ export function HomePage({ setRoute }) {
             <div className="eat-band-text">
               <h2>Plato limpio, <em>todos los días.</em></h2>
               <p>Descongela solo lo que vas a usar, sirve y listo.</p>
+              <button className="btn btn-lg hx-btn-ghost eat-band-btn" onClick={() => setRoute('products', 'barf')}>
+                Ver el alimento <Icon name="arrow" />
+              </button>
             </div>
           </div>
         </div>
