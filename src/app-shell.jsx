@@ -24,11 +24,7 @@ const INGREDIENTS = [
   { id: 'aceites', name: 'Aceites naturales', note: 'Grasas' },
 ];
 
-// Flecha curva que va de cada ingrediente hacia el plato (solo en pantallas grandes).
-const INGR_CURVES = [22, 8, -8, -22];
-
-function IngredientItem({ g, i, side }) {
-  const c = INGR_CURVES[i % INGR_CURVES.length];
+function IngredientItem({ g }) {
   return (
     <li className="ingr-item">
       <img className="ingr-pic" src={`assets/home/ing-${g.id}.webp`} alt="" loading="lazy" decoding="async" />
@@ -36,10 +32,6 @@ function IngredientItem({ g, i, side }) {
         <strong>{g.name}</strong>
         <span>{g.note}</span>
       </div>
-      <svg className={`ingr-arrow ingr-arrow-${side}`} viewBox="0 0 90 44" aria-hidden="true">
-        <path d={`M4 22 Q45 ${22 - c * 1.6} 80 ${22 + c * 0.55}`} />
-        <path className="head" d={`M71 ${22 + c * 0.55 - 7} L82 ${22 + c * 0.55} L71 ${22 + c * 0.55 + 7}`} />
-      </svg>
     </li>
   );
 }
@@ -308,6 +300,42 @@ export function HomePage({ setRoute }) {
   const catGridRef = useRef(null);
   const whyGridRef = useRef(null);
 
+  // Ingredientes: líneas finas que unen cada ingrediente con el borde del plato.
+  // Se calculan con las posiciones reales para que queden bien a cualquier ancho.
+  const ingrRef = useRef(null);
+  const [ingrLines, setIngrLines] = useState({ box: null, items: [] });
+  useEffect(() => {
+    const grid = ingrRef.current;
+    if (!grid) return;
+    const calc = () => {
+      const plateEl = grid.querySelector('.ingr-plate');
+      if (!plateEl || window.innerWidth <= 900) { setIngrLines({ box: null, items: [] }); return; }
+      const g = grid.getBoundingClientRect();
+      const p = plateEl.getBoundingClientRect();
+      const cx = p.left + p.width / 2 - g.left;
+      const cy = p.top + p.height / 2 - g.top;
+      const r = (p.width / 2) * 0.97;
+      const items = [...grid.querySelectorAll('.ingr-pic')].map((el) => {
+        const b = el.getBoundingClientRect();
+        const onLeft = b.left + b.width / 2 < p.left + p.width / 2;
+        const x1 = (onLeft ? b.right + 12 : b.left - 12) - g.left;
+        const y1 = b.top + b.height / 2 - g.top;
+        const a = Math.atan2((y1 - cy) * 0.55, x1 - cx);
+        const x2 = cx + Math.cos(a) * r;
+        const y2 = cy + Math.sin(a) * r;
+        const mx = (x1 + x2) / 2;
+        const f = (n) => Math.round(n * 10) / 10;
+        return { d: `M${f(x1)} ${f(y1)} C${f(mx)} ${f(y1)} ${f(mx)} ${f(y2)} ${f(x2)} ${f(y2)}`, x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
+      });
+      setIngrLines({ box: { w: Math.round(g.width), h: Math.round(g.height) }, items });
+    };
+    calc();
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(calc) : null;
+    if (ro) ro.observe(grid);
+    window.addEventListener('resize', calc);
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', calc); };
+  }, []);
+
   // Portada: mientras se hace scroll, la foto se aleja y se oscurece y el texto
   // se desvanece; el resto de la página sube encima como una hoja.
   const heroRef = useRef(null);
@@ -385,15 +413,26 @@ export function HomePage({ setRoute }) {
             <h2 className="ingr-word">ingredientes</h2>
             <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
           </div>
-          <div className="ingr-grid">
+          <div className="ingr-grid" ref={ingrRef}>
+            {ingrLines.box ? (
+              <svg className="ingr-lines" width={ingrLines.box.w} height={ingrLines.box.h} viewBox={`0 0 ${ingrLines.box.w} ${ingrLines.box.h}`} aria-hidden="true">
+                {ingrLines.items.map((l, k) => (
+                  <g key={k}>
+                    <path d={l.d} />
+                    <circle className="from" cx={l.x1} cy={l.y1} r="3" />
+                    <circle className="to" cx={l.x2} cy={l.y2} r="5" />
+                  </g>
+                ))}
+              </svg>
+            ) : null}
             <ul className="ingr-col ingr-col-l">
-              {INGREDIENTS.slice(0, 4).map((g, i) => <IngredientItem key={g.id} g={g} i={i} side="l" />)}
+              {INGREDIENTS.slice(0, 4).map((g) => <IngredientItem key={g.id} g={g} />)}
             </ul>
             <div className="ingr-plate">
               <img src="assets/home/plato.webp" alt="Plato de BARF Original Doggie Gourmet visto desde arriba" loading="lazy" decoding="async" />
             </div>
             <ul className="ingr-col ingr-col-r">
-              {INGREDIENTS.slice(4).map((g, i) => <IngredientItem key={g.id} g={g} i={i === 0 ? 0 : i === 1 ? 1 : 3} side="r" />)}
+              {INGREDIENTS.slice(4).map((g) => <IngredientItem key={g.id} g={g} />)}
             </ul>
           </div>
         </div>
@@ -422,22 +461,8 @@ export function HomePage({ setRoute }) {
                 Ver las paletas <Icon name="arrow" />
               </button>
             </div>
-            <div className="paw-photo" role="img" aria-label="Akira mordiendo una paleta con forma de huella">
-              <svg viewBox="0 0 760 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-                <defs>
-                  <clipPath id="dg-paw-pad" transform="translate(0 660) rotate(-90) scale(8)">
-                    <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
-                  </clipPath>
-                  <clipPath id="dg-paw-toes" transform="translate(0 660) rotate(-90) scale(8)">
-                    <ellipse cx="15" cy="44" rx="11.500" ry="14.500" transform="rotate(-24 15 44)" />
-                    <ellipse cx="36" cy="22" rx="12" ry="16" transform="rotate(-8 36 22)" />
-                    <ellipse cx="64" cy="22" rx="12" ry="16" transform="rotate(8 64 22)" />
-                    <ellipse cx="85" cy="44" rx="11.500" ry="14.500" transform="rotate(24 85 44)" />
-                  </clipPath>
-                </defs>
-                <image href="assets/home/paletas-plato.webp" x="-140" y="-330" width="800" height="1091" preserveAspectRatio="none" clipPath="url(#dg-paw-toes)" />
-                <image href="assets/home/paleta.webp" x="155" y="-315" width="736" height="1104" preserveAspectRatio="none" clipPath="url(#dg-paw-pad)" />
-              </svg>
+            <div className="paw-photo">
+              <img src="assets/home/paleta.webp" alt="Akira mordiendo una paleta con forma de huella" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
