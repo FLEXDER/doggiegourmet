@@ -68,9 +68,21 @@ const NAV_ITEMS = [
 export function Nav({ route, setRoute }) {
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+
+  // En el Inicio, el menú va transparente sobre la foto hasta que se baja casi una pantalla.
+  const [overHero, setOverHero] = useState(route === 'home');
+  useEffect(() => {
+    if (route !== 'home') { setOverHero(false); return; }
+    const check = () => setOverHero(window.scrollY < window.innerHeight - 96);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [route]);
+
   return (
     <>
-      <header className="nav">
+      <header className={`nav ${route === 'home' ? 'nav--home' : ''} ${overHero && !open ? 'nav--over' : ''}`}>
         <div className="container nav-inner">
           <div className="nav-brand" onClick={() => {setRoute('home');setOpen(false);}}>
             <img src="assets/brand/isotipo.png" alt="Doggie Gourmet" />
@@ -265,57 +277,55 @@ export function HomePage({ setRoute }) {
   const catGridRef = useRef(null);
   const whyGridRef = useRef(null);
 
+  // Portada: mientras se hace scroll, la foto se aleja y se oscurece y el texto
+  // se desvanece; el resto de la página sube encima como una hoja.
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight || 1)));
+      el.style.setProperty('--p', p.toFixed(4));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-eyebrow-row">
-              <div className="dot" />
-              <span>Calcula tu dieta · Disponible en {LOCATIONS.length} puntos de venta</span>
-            </div>
-            <h1 className="h-display">
-              Comida <br /><em>Gourmet y natural</em><br />para tu mascota.
-            </h1>
-            <p className="lead" style={{ marginTop: 24 }}>
-              <span translate="no">BARF</span> congelada hecha con ingredientes naturales y porcionada para tu mascota. Te decimos cuánto necesita y te la llevamos a casa.
+      <section className="hx" ref={heroRef}>
+        <picture className="hx-bg">
+          <source media="(max-width: 820px)" srcSet="assets/hero/hero-akira.webp" />
+          <img src="assets/hero/hero-critico.webp" alt="Akira, un shiba inu, mira su plato de BARF Doggie Gourmet" fetchpriority="high" />
+        </picture>
+        <div className="hx-shade" />
+        <div className="container hx-inner">
+          <div className="hx-top">
+            <div className="hx-eyebrow">Alimento <span translate="no">BARF</span> · Guadalajara y Puerto Vallarta</div>
+            <h1 className="hx-title">El crítico más exigente <em>ya dio su veredicto.</em></h1>
+          </div>
+          <div className="hx-bot">
+            <p className="hx-lead">
+              Comida gourmet y natural para tu mascota. Dinos cuánto pesa y te decimos cuánta <span translate="no">BARF</span> necesita; te la llevamos congelada a tu casa.
             </p>
-            <div className="hero-cta-row">
+            <div className="hx-cta">
               <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
                 Calcula su porción <Icon name="calc" />
               </button>
-              <button className="btn btn-ghost btn-lg" onClick={() => setRoute('products')}>
+              <button className="btn btn-lg hx-btn-ghost" onClick={() => setRoute('products')}>
                 Ver el catálogo <Icon name="arrow" />
               </button>
-            </div>
-            <a className="hero-wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              <Icon name="wa" size={18} /> ¿Prefieres que te ayudemos? Escríbenos por WhatsApp
-            </a>
-            <ul className="hero-benefits">
-              <li><span className="ico"><Icon name="leaf" size={18} /></span>Ingredientes 100% naturales</li>
-              <li><span className="ico"><Icon name="snow" size={18} /></span>Congelada, sin conservadores</li>
-              <li><span className="ico"><Icon name="box" size={18} /></span>Entregas en zona metropolitana de Guadalajara</li>
-            </ul>
-          </div>
-
-          <div className="hero-image-stack">
-            <div className="hero-image-main">
-              <img src="assets/hero/hero-akira.webp" alt="Akira, un shiba inu, frente a su plato de BARF Doggie Gourmet" fetchpriority="high" />
-            </div>
-            <div className="hero-image-tag">
-              <div className="hero-image-tag-dot" />
-              <div className="hero-image-tag-text">
-                <strong>Congelado en su punto</strong>
-                <small>−18 °C · entrega en cadena fría</small>
-              </div>
-            </div>
-            <div className="hero-image-badge">
-              <div className="ico">★</div>
-              <div className="lbl">Formulado por nutriólogos veterinarios desde 2024.</div>
             </div>
           </div>
         </div>
       </section>
+
+      <div className="home-sheet">
 
       <div className="strip">
         <div className="strip-inner">
@@ -500,6 +510,7 @@ export function HomePage({ setRoute }) {
           <InstagramFeed />
         </div>
       </section>
+      </div>
     </>);
 }
 
