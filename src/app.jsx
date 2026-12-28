@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState as uS, useEffect as uE } from 'react';
-import { Footer, HomePage, Nav } from './app-shell';
+import { Footer, HomePage, Nav, WhatsAppFab } from './app-shell';
 
 // Cada página se descarga hasta que se visita: quien entra al Inicio ya no
 // baja el código del inventario, la calculadora ni el formulario de contacto.
@@ -60,6 +60,7 @@ export function App() {
         <Suspense fallback={null}>{Page}</Suspense>
       </div>
       <Footer setRoute={setRoute}/>
+      <WhatsAppFab route={route}/>
     </div>
   );
 }

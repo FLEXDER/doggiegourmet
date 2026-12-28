@@ -2663,3 +2663,29 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
     width: 22px;
   }
 }
+
+
+/* ===== WhatsApp: enlace del hero y botón flotante ===== */
+.hero-wa-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 18px; font-size: 15px; font-weight: 600;
+  color: var(--green-d, #5C7A2F); text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.hero-wa-link:hover { border-bottom-color: currentColor; }
+.wa-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 20px 13px 16px; border-radius: 999px;
+  background: #5C7A2F; color: #fff; text-decoration: none;
+  font-weight: 600; font-size: 15px;
+  box-shadow: 0 8px 24px rgba(74, 59, 16, .28);
+  transition: transform .15s ease, background .15s ease;
+}
+.wa-fab:hover { transform: translateY(-2px); background: #4E6927; }
+.wa-fab:focus-visible { outline: 3px solid #F3E7B8; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .wa-fab { right: 14px; bottom: 14px; padding: 14px; }
+  .wa-fab span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }

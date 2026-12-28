@@ -43,7 +43,6 @@ const NAV_ITEMS = [
 { id: 'products', label: 'Productos' },
 { id: 'about', label: 'Nosotros' },
 { id: 'puntos', label: 'Puntos de venta' },
-{ id: 'inventory', label: 'Reporte de Inventario' },
 { id: 'contact', label: 'Contacto' },
 { id: 'calculator', label: <>Calculadora <span translate="no">BARF</span></>, cta: true }];
 
@@ -87,6 +86,18 @@ export function Nav({ route, setRoute }) {
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/doggie_gourmet?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==';
 export const EMAIL = 'doggiegourmetmx@gmail.com';
+export const WHATSAPP_URL = 'https://wa.me/523318440265?text=' + encodeURIComponent('Hola, vi su página y quiero información sobre la BARF para mi mascota.');
+
+// Botón flotante de WhatsApp: visible en todo el sitio menos en el reporte de inventario.
+export function WhatsAppFab({ route }) {
+  if (route === 'inventory') return null;
+  return (
+    <a className="wa-fab" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+      <Icon name="wa" size={26} />
+      <span>WhatsApp</span>
+    </a>
+  );
+}
 
 export function Footer({ setRoute }) {
   return (
@@ -117,11 +128,14 @@ export function Footer({ setRoute }) {
             <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <Icon name="instagram" size={14} /> Instagram
             </a>
+            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <Icon name="wa" size={14} /> WhatsApp 33 1844 0265
+            </a>
             <a className="footer-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
         </div>
         <div className="footer-bot">
-          <span>© 2026 Doggie Gourmet · Hecho con cariño en México</span>
+          <span>© {new Date().getFullYear()} Doggie Gourmet · Hecho con cariño en México</span>
           <span className="mono">v 4.2 · <span translate="no">BARF</span> · PALETAS · PERFUME</span>
         </div>
       </div>
@@ -256,6 +270,9 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
                 Calcular porción <Icon name="calc" />
               </button>
             </div>
+            <a className="hero-wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="wa" size={18} /> ¿Prefieres que te ayudemos? Escríbenos por WhatsApp
+            </a>
             <div className="hero-stats">
               <div>
                 <div className="hero-stat-num">100%</div>
