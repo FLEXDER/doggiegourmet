@@ -891,7 +891,7 @@ function ResultScreen({ calc, periodo, periodoData, peso, raza, edad, actividad,
       doc.setTextColor(...C.brown);
       doc.setFontSize(9);
       doc.setFont('helvetica', 'normal');
-      doc.text('Domicilio gratis en ZMG y Vallarta, en hieleras especializadas, en 24-48 horas.', M + 7, y + 15);
+      doc.text('Gratis a ZMG, Puerto Vallarta y Nuevo Vallarta, en hieleras, en 24-48 horas.', M + 7, y + 15);
 
       y += delivH + 8;
 

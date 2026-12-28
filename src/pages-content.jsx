@@ -189,7 +189,7 @@ function ProductCard({ p, category }) {
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--green-dark)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--green)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-            <Icon name="cart" size={14} /> Agregar<span className="product-add-long"> al carrito</span>
+            <Icon name="cart" size={14} /> <span>Agregar<span className="product-add-long"> al carrito</span></span>
           </button> :
 
           <div style={{
@@ -320,17 +320,17 @@ export function AboutPage({ setRoute }) {
           </div>
           <div className="about-values">
             <div className="about-value">
-              <div className="num">VAL · 01</div>
+              <div className="num">01</div>
               <h4>Ingredientes <em>reales, siempre</em></h4>
               <p>Si el ingrediente no nos lo comeríamos nosotros, no entra. Carnes de origen único. Verduras reales. Cero subproductos.</p>
             </div>
             <div className="about-value">
-              <div className="num">VAL · 02</div>
+              <div className="num">02</div>
               <h4>Lento, <em>a mano</em></h4>
               <p>Lotes pequeños, todos los días. Congelamos en horas para que abras lo mismo que preparamos.</p>
             </div>
             <div className="about-value">
-              <div className="num">VAL · 03</div>
+              <div className="num">03</div>
               <h4>Honesto, <em>sin excepciones</em>.</h4>
               <p>Si un lote sale corto, te avisamos. Si una receta cambia, te decimos. La salud de tu mascota se toma en serio.</p>
             </div>
@@ -348,22 +348,22 @@ export function AboutPage({ setRoute }) {
           </div>
           <div className="about-process">
             <div className="process-step">
-              <div className="step">PASO · 01</div>
+              <div className="step">01</div>
               <h5>Origen</h5>
               <p>Carnes y verduras locales, entregadas a diario por proveedores que conocemos por nombre.</p>
             </div>
             <div className="process-step">
-              <div className="step">PASO · 02</div>
+              <div className="step">02</div>
               <h5>Formulación</h5>
               <p>Recetas balanceadas por nutriólogos veterinarios según etapa de vida y tamaño.</p>
             </div>
             <div className="process-step">
-              <div className="step">PASO · 03</div>
+              <div className="step">03</div>
               <h5>Porcionado</h5>
               <p>Porcionado a mano la misma mañana en empaques resellables grado alimenticio.</p>
             </div>
             <div className="process-step">
-              <div className="step">PASO · 04</div>
+              <div className="step">04</div>
               <h5>Congelado y envío</h5>
               <p>Congelado al instante y entregado en hieleras especializadas, en tu casa o en nuestros puntos de venta.</p>
             </div>
@@ -397,3 +397,52 @@ export function AboutPage({ setRoute }) {
 
 }
 
+
+
+// Aviso de privacidad. Borrador: debe revisarlo un abogado antes de darlo por definitivo.
+const PRIVACY = [
+  { t: 'Quién es responsable de tus datos', d: ['Doggie Gourmet, con domicilio en Guadalajara, Jalisco, México, es responsable del uso y la protección de los datos personales que nos compartes en este sitio.'] },
+  { t: 'Qué datos recabamos', d: [
+    'Los que tú nos das: nombre, correo, teléfono, nombre de tu negocio y el mensaje que escribes en el formulario de contacto.',
+    'Los de tu pedido: productos, cantidades y total, cuando usas el carrito.',
+    'Los de tu mascota: especie, peso, raza, edad y nivel de actividad, cuando usas la calculadora. El nombre y la foto son opcionales y solo se usan para armar tu PDF.',
+    'No pedimos datos bancarios ni datos personales sensibles en este sitio.' ] },
+  { t: 'Para qué los usamos', d: [
+    'Responder tus mensajes, confirmar y entregar tus pedidos, y darte la recomendación de porción.',
+    'De forma secundaria, medir cómo se usa el sitio y mostrarte publicidad de Doggie Gourmet. Si no quieres que usemos tus datos para esto, escríbenos al correo de abajo.' ] },
+  { t: 'Cookies y tecnologías de medición', d: [
+    'El sitio usa el píxel de Meta y el píxel de TikTok para medir visitas y acciones como abrir WhatsApp o iniciar un pedido. Tu carrito se guarda en tu propio navegador.',
+    'Puedes desactivar las cookies desde la configuración de tu navegador y ajustar la publicidad personalizada en tus cuentas de Meta y TikTok.' ] },
+  { t: 'Con quién los compartimos', d: ['Con los proveedores que nos ayudan a operar el sitio y la comunicación (alojamiento y base de datos, correo, WhatsApp, Meta y TikTok). No vendemos tus datos.'] },
+  { t: 'Tus derechos', d: ['Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), y revocar tu consentimiento. Escríbenos a doggiegourmetmx@gmail.com con tu nombre y tu solicitud; te respondemos en un máximo de 20 días hábiles.'] },
+  { t: 'Cambios a este aviso', d: ['Si este aviso cambia, publicaremos la versión nueva en esta misma página.'] },
+];
+
+export function PrivacyPage() {
+  return (
+    <main>
+      <div className="page-head">
+        <div className="container">
+          <div className="eyebrow">Legal</div>
+          <h1 className="h-display" style={{ marginTop: 12 }}>Aviso de <em>privacidad</em>.</h1>
+          <p className="lead" style={{ marginTop: 16 }}>Última actualización: 28 de diciembre de 2026.</p>
+        </div>
+      </div>
+      <section className="section">
+        <div className="container">
+          <ol className="why2-list legal-list">
+            {PRIVACY.map((s, k) => (
+              <li key={s.t}>
+                <span className="why2-num">{String(k + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{s.t}</h3>
+                  {s.d.map((t) => <p key={t}>{t}</p>)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
+  );
+}

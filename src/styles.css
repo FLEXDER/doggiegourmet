@@ -3044,3 +3044,37 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .product-add { padding: 10px 8px !important; font-size: 13px !important; white-space: nowrap; }
   .product-add-long { display: none; }
 }
+
+/* ===== Páginas interiores al estilo 2027 ===== */
+.footer-legal { background: none; border: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.footer-legal:hover { color: #fff; }
+.legal-list { max-width: 860px; }
+.legal-list p + p { margin-top: 10px; }
+.legal-list p { max-width: none; }
+
+.page-head .h-display, .puntos-h1 {
+  font-weight: 700 !important; font-size: clamp(42px, 6.6vw, 92px) !important;
+  line-height: .96 !important; letter-spacing: -0.045em !important;
+}
+.page-head .h-display em, .puntos-h1 em { letter-spacing: -0.01em; }
+.h-section { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.02; }
+.h-section em { letter-spacing: -0.01em; }
+.cat-section-head h3 { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(30px, 3.8vw, 48px); }
+.product-card, .about-value, .about-img-block { border-radius: var(--r-xl); }
+.product-card { overflow: hidden; }
+
+/* Nosotros: valores y proceso como listas con línea fina, igual que el Inicio */
+.about-values { gap: 0; border-top: 1px solid var(--line-strong); }
+.about-value { background: transparent; border: none; border-radius: 0; border-bottom: 1px solid var(--line-strong); padding: 30px 28px 30px 0; box-shadow: none; }
+.about-value + .about-value { padding-left: 28px; border-left: 1px solid var(--line-strong); }
+.about-value .num { font-family: var(--font-serif); font-style: italic; font-size: 30px; letter-spacing: 0; text-transform: none; }
+.about-value h4 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.about-value p { font-size: 15px; }
+.about-process { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.process-step { border-right: 1px solid var(--line-strong); padding: 30px 24px; }
+.process-step .step { font-family: var(--font-serif); font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none; }
+.process-step h5 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.process-step p { font-size: 14px; }
+@media (max-width: 900px) {
+  .about-value, .about-value + .about-value { padding: 24px 0; border-left: none; }
+}

@@ -39,6 +39,8 @@ export const buildOrderText = function (items, total) {
   lines.push('');
   lines.push(`*Total: $${total.toLocaleString('es-MX')} MXN*`);
   lines.push('');
+  lines.push('Colonia y ciudad de entrega: ');
+  lines.push('');
   lines.push('¿Me ayudan a confirmar disponibilidad y entrega?');
   return lines.join('\n');
 };

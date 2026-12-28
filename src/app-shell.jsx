@@ -213,7 +213,7 @@ export function Footer({ setRoute }) {
         </div>
         <div className="footer-bot">
           <span>© {new Date().getFullYear()} Doggie Gourmet · Hecho con cariño en México</span>
-          <span className="mono">v 4.2 · <span translate="no">BARF</span> · PALETAS · PERFUME</span>
+          <button className="footer-legal" onClick={() => setRoute('privacy')}>Aviso de privacidad</button>
         </div>
       </div>
     </footer>);
@@ -542,7 +542,7 @@ export function HomePage({ setRoute }) {
               <ul className="calc-band-chips">
                 <li><b>12</b> bolsas de 500 g por quincena</li>
                 <li><b>23</b> bolsas al mes</li>
-                <li><b>Gratis</b> a domicilio en ZMG y Vallarta</li>
+                <li><b>Gratis</b> a ZMG, Puerto Vallarta y Nuevo Vallarta</li>
               </ul>
             </div>
           </div>
