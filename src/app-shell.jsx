@@ -18,7 +18,7 @@ const INGREDIENTS = [
   { id: 'pollo', name: 'Pechuga de pollo', note: 'Proteínas' },
   { id: 'hueso', name: 'Hueso carnoso triturado', note: 'Calcio y fósforo' },
   { id: 'verduras', name: 'Verduras de temporada', note: 'Fibra y vitaminas' },
-  { id: 'frutas', name: 'Frutas frescas', note: 'Vitaminas' },
+  { id: 'frutas', name: 'Fruta fresca', note: 'Plátano o manzana' },
   { id: 'arroz', name: 'Arroz integral', note: 'Energía y fibra' },
   { id: 'avena', name: 'Avena', note: 'Fibra' },
   { id: 'aceites', name: 'Aceites naturales', note: 'Grasas' },
@@ -52,6 +52,7 @@ const FAQS = [
   { q: '¿Cómo se guarda?', a: 'Siempre en el congelador hasta usarla. Ya descongelada, dura máximo 3 días en el refrigerador.' },
   { q: '¿Y si es cachorro?', a: 'Primero platícalo con tu veterinario: está creciendo y sus necesidades son distintas. Con su visto bueno, te ayudamos a calcular la porción.' },
   { q: '¿A dónde entregan?', a: 'En la zona metropolitana de Guadalajara, Puerto Vallarta y Nuevo Vallarta, con entrega gratis. Mándanos tu colonia y te confirmamos.' },
+  { q: '¿Hay pedido mínimo?', a: 'Sí. En pedidos por la página el mínimo es de $500 MXN.' },
   { q: '¿Tienen alimento para gatos?', a: 'Sí: BARF Gatos, en presentación de 250 g.' },
 ];
 
@@ -212,7 +213,7 @@ export function Footer({ setRoute }) {
         </div>
         <div className="footer-bot">
           <span>© {new Date().getFullYear()} Doggie Gourmet · Hecho con cariño en México</span>
-          <span className="mono">v 4.2 · <span translate="no">BARF</span> · PALETAS · PERFUME</span>
+          <button className="footer-legal" onClick={() => setRoute('privacy')}>Aviso de privacidad</button>
         </div>
       </div>
     </footer>);
@@ -534,14 +535,14 @@ export function HomePage({ setRoute }) {
                 Abrir calculadora <span translate="no">BARF</span> <Icon name="arrow" />
               </button>
             </div>
-            <div className="calc-band-fig" aria-label="Ejemplo: un perro de 15 kg come 450 gramos al día">
-              <div className="calc-band-tag">Ejemplo · perro de 15 kg</div>
-              <div className="calc-band-num">450<small>g</small></div>
+            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 383 gramos al día">
+              <div className="calc-band-tag">Ejemplo · perro adulto de 15 kg</div>
+              <div className="calc-band-num">383<small>g</small></div>
               <div className="calc-band-cap">al día</div>
               <ul className="calc-band-chips">
-                <li><b>14</b> bolsas de 500 g por quincena</li>
-                <li><b>27</b> bolsas al mes</li>
-                <li><b>Gratis</b> a domicilio en ZMG y Vallarta</li>
+                <li><b>12</b> bolsas de 500 g por quincena</li>
+                <li><b>23</b> bolsas al mes</li>
+                <li><b>Gratis</b> a ZMG, Puerto Vallarta y Nuevo Vallarta</li>
               </ul>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { Footer, HomePage, Nav, WhatsAppFab } from './app-shell';
 // baja el código del inventario, la calculadora ni el formulario de contacto.
 const ProductsPage = lazy(() => import('./pages-content').then((m) => ({ default: m.ProductsPage })));
 const AboutPage = lazy(() => import('./pages-content').then((m) => ({ default: m.AboutPage })));
+const PrivacyPage = lazy(() => import('./pages-content').then((m) => ({ default: m.PrivacyPage })));
 const CalculatorPage = lazy(() => import('./page-calculator').then((m) => ({ default: m.CalculatorPage })));
 const ContactPage = lazy(() => import('./page-contact').then((m) => ({ default: m.ContactPage })));
 const InventoryPage = lazy(() => import('./pages-inv').then((m) => ({ default: m.InventoryPage })));
@@ -20,6 +21,7 @@ const TITLES = {
   calculator: 'Calculadora BARF — Doggie Gourmet',
   contact: 'Contacto — Doggie Gourmet',
   inventory: 'Reporte de inventario — Doggie Gourmet',
+  privacy: 'Aviso de privacidad — Doggie Gourmet',
 };
 
 export function App() {
@@ -58,6 +60,7 @@ export function App() {
   else if (route === 'contact') Page = <ContactPage setRoute={setRoute}/>;
   else if (route === 'calculator') Page = <CalculatorPage setRoute={setRoute}/>;
   else if (route === 'puntos') Page = <PuntosVentaPage setRoute={setRoute}/>;
+  else if (route === 'privacy') Page = <PrivacyPage/>;
   else Page = <HomePage setRoute={setRoute}/>;
 
   return (

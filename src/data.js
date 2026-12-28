@@ -10,7 +10,7 @@ export const PRODUCTS = {
       { id: 'barf-original-250', price: 25, name: 'Original Perros Chicos', tag: 'Razas pequeñas', size: '250 g', sku: 'DG-OS-250', img: 'assets/products/barf-original-perros-chicos-250.webp', desc: 'Porciones reducidas para razas pequeñas, cachorros y perros toy. La misma fórmula confiable.' },
       { id: 'barf-cats-250', price: 25, name: 'Gatos', tag: 'Felinos', size: '250 g', sku: 'DG-CA-250', img: 'assets/products/barf-gatos-250.webp', desc: 'Balanceado especialmente para nutrición felina, con taurina y carnes altas en proteína.' },
       { id: 'barf-premium-500', price: 60, name: 'Premium', tag: '70% Pollo / 30% Carne', size: '500 g', sku: 'DG-PR-500', img: 'assets/products/barf-premium-500.webp', desc: 'Nuestra mezcla más completa con pollo y carne de res, ideal para perros activos y de alta energía.' },
-      { id: 'barf-betabel-500', price: 50, name: 'Original con Betabel', tag: 'Con remolacha', size: '500 g', sku: 'DG-BT-500', img: 'assets/products/betabel-500.webp', desc: 'La receta original enriquecida con betabel para más antioxidantes y un pelaje saludable.' },
+      { id: 'barf-betabel-500', price: 50, name: 'Original con Betabel', tag: 'Con betabel', size: '500 g', sku: 'DG-BT-500', img: 'assets/products/betabel-500.webp', desc: 'La receta original enriquecida con betabel para más antioxidantes y un pelaje saludable.' },
     ],
   },
   paletas: {
@@ -19,10 +19,10 @@ export const PRODUCTS = {
     title: 'Deliciosas y saludables paletas para refrescar a tu mascota',
     desc: 'Un snack único y diferente.',
     items: [
-      { id: 'paleta-platano', price: 45, name: 'Plátano', tag: 'Banana', size: '90 g', sku: 'DG-PL-PLA', img: 'assets/products/paleta-platano.webp', desc: 'Paleta de plátano natural, dulce y rica en potasio.' },
-      { id: 'paleta-zanahoria', price: 45, name: 'Zanahoria', tag: 'Carrot', size: '90 g', sku: 'DG-PL-ZAN', img: 'assets/products/paleta-zanahoria.webp', desc: 'Paleta de zanahoria, crujiente al medio descongelar. Beta-caroteno para una vista sana.' },
-      { id: 'paleta-pollo', price: 50, name: 'Pollo', tag: 'Chicken', size: '90 g', sku: 'DG-PL-POL', img: 'assets/products/paleta-pollo.webp', desc: 'Paleta de caldo de pollo, sabrosa e hidratante para los días calurosos.' },
-      { id: 'paleta-higado', price: 50, name: 'Hígado', tag: 'Liver', size: '90 g', sku: 'DG-PL-HIG', img: 'assets/products/paleta-higado.webp', desc: 'Paleta de hígado — premio favorito de entrenadores y consentido de cualquier perro.' },
+      { id: 'paleta-platano', price: 45, name: 'Plátano', tag: 'Fruta', size: '90 g', sku: 'DG-PL-PLA', img: 'assets/products/paleta-platano.webp', desc: 'Paleta de plátano natural, dulce y rica en potasio.' },
+      { id: 'paleta-zanahoria', price: 45, name: 'Zanahoria', tag: 'Verdura', size: '90 g', sku: 'DG-PL-ZAN', img: 'assets/products/paleta-zanahoria.webp', desc: 'Paleta de zanahoria, crujiente al medio descongelar. Beta-caroteno para una vista sana.' },
+      { id: 'paleta-pollo', price: 50, name: 'Pollo', tag: 'Caldo de pollo', size: '90 g', sku: 'DG-PL-POL', img: 'assets/products/paleta-pollo.webp', desc: 'Paleta de caldo de pollo, sabrosa e hidratante para los días calurosos.' },
+      { id: 'paleta-higado', price: 50, name: 'Hígado', tag: 'Proteína', size: '90 g', sku: 'DG-PL-HIG', img: 'assets/products/paleta-higado.webp', desc: 'Paleta de hígado — premio favorito de entrenadores y consentido de cualquier perro.' },
     ],
   },
   snacks: {

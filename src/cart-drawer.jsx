@@ -24,6 +24,7 @@ import { useCart } from './cart-hook';
 export function CartDrawer({ open, onClose }) {
   const { items, total, count } = useCart();
   const [sending, setSending] = useSDrawer(false);
+  const [sent, setSent] = useSDrawer(false);
 
   // Listener Escape para cerrar (no bloqueamos el scroll del body para
   // que el usuario pueda seguir navegando el catálogo con el drawer abierto)
@@ -54,6 +55,7 @@ export function CartDrawer({ open, onClose }) {
     trackCartOrder(total);
 
     setSending(false);
+    setSent(true);
   };
 
   return (
@@ -330,8 +332,28 @@ export function CartDrawer({ open, onClose }) {
           )}
         </div>
 
+        {/* Confirmación después de abrir WhatsApp */}
+        {sent && items.length > 0 && (
+          <div role="status" style={{ padding: '18px 24px 22px', borderTop: '1px solid var(--line-strong)', background: 'var(--green-soft)', flexShrink: 0 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, color: 'var(--brown)', letterSpacing: '-0.01em' }}>
+              Tu pedido se abrió en WhatsApp
+            </div>
+            <p style={{ margin: '6px 0 14px', fontSize: 14, lineHeight: 1.45, color: 'var(--brown)' }}>
+              Envía el mensaje para que lo confirmemos. Te respondemos con disponibilidad y día de entrega.
+            </p>
+            <button onClick={() => { cartStore.clear(); setSent(false); onClose(); }}
+              style={{ width: '100%', background: 'var(--green)', color: '#fff', border: 'none', padding: '14px 20px', borderRadius: 100, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+              Ya lo envié, vaciar carrito
+            </button>
+            <button onClick={() => setSent(false)}
+              style={{ width: '100%', marginTop: 8, background: 'transparent', color: 'var(--brown)', border: '1px solid var(--line-strong)', padding: '12px 20px', borderRadius: 100, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+              Volver al carrito
+            </button>
+          </div>
+        )}
+
         {/* Footer — total + checkout (solo si hay items) */}
-        {items.length > 0 && (
+        {!sent && items.length > 0 && (
           <div style={{
             padding: '18px 24px 22px',
             borderTop: '1px solid var(--line-strong)',
