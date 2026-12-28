@@ -6,6 +6,24 @@ import { Icon } from './icon';
 import { LOCATIONS } from './locations';
 import { PRODUCTS } from './data';
 
+// Pasos de "Cómo funciona" (Inicio).
+const HOW_STEPS = [
+  { title: 'Calcula su porción', text: 'Dinos su peso, edad y actividad. En un minuto sabes cuántos gramos necesita al día.' },
+  { title: 'Escríbenos por WhatsApp', text: 'Te confirmamos cantidad, total y día de entrega.' },
+  { title: 'Recíbela congelada', text: 'A domicilio o en un punto de venta. Directo a tu congelador.' },
+];
+
+// Preguntas frecuentes (Inicio). Las respuestas salen de materiales ya aprobados por la marca.
+const FAQS = [
+  { q: '¿Qué es la dieta BARF?', a: 'Es alimentación cruda y biológicamente apropiada. La nuestra lleva carne, verduras y suplementos, y llega congelada.' },
+  { q: '¿Cuánto le doy?', a: 'Depende de su peso, edad y nivel de actividad. Nuestra calculadora te da los gramos al día y cuántas bolsas necesita al mes.' },
+  { q: '¿Cómo lo cambio de croquetas a BARF?', a: 'Poco a poco, en 8 días: 25% de BARF los días 1 y 2, 50% del día 3 al 5, 75% los días 6 y 7, y 100% a partir del día 8.' },
+  { q: '¿Cómo se guarda?', a: 'Siempre en el congelador hasta usarla. Ya descongelada, dura máximo 3 días en el refrigerador.' },
+  { q: '¿Y si es cachorro?', a: 'Primero platícalo con tu veterinario: está creciendo y sus necesidades son distintas. Con su visto bueno, te ayudamos a calcular la porción.' },
+  { q: '¿A dónde entregan?', a: 'En la zona metropolitana de Guadalajara y en Puerto Vallarta. Mándanos tu colonia y te confirmamos.' },
+  { q: '¿Tienen alimento para gatos?', a: 'Sí: BARF Gatos, en presentación de 250 g.' },
+];
+
 // Total de productos del catálogo: sale de data.js para que no se desactualice.
 const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
 
@@ -259,34 +277,25 @@ export function HomePage({ setRoute }) {
             <h1 className="h-display">
               Comida <br /><em>Gourmet y natural</em><br />para tu mascota.
             </h1>
-            <p className="lead" style={{ marginTop: 24 }}>Somos una empresa dedicada a ofrecer alimento congelado para perros basado en la dieta <span translate="no">BARF</span>, diseñada para replicar una
-alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de vida de los perritos a través de una nutrición saludable y personalizada.
+            <p className="lead" style={{ marginTop: 24 }}>
+              <span translate="no">BARF</span> congelada hecha con ingredientes naturales y porcionada para tu mascota. Te decimos cuánto necesita y te la llevamos a casa.
             </p>
             <div className="hero-cta-row">
-              <button className="btn btn-primary btn-lg" onClick={() => setRoute('products')}>
-                Ver el catálogo <Icon name="arrow" />
+              <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
+                Calcula su porción <Icon name="calc" />
               </button>
-              <button className="btn btn-ghost btn-lg" onClick={() => setRoute('calculator')}>
-                Calcular porción <Icon name="calc" />
+              <button className="btn btn-ghost btn-lg" onClick={() => setRoute('products')}>
+                Ver el catálogo <Icon name="arrow" />
               </button>
             </div>
             <a className="hero-wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               <Icon name="wa" size={18} /> ¿Prefieres que te ayudemos? Escríbenos por WhatsApp
             </a>
-            <div className="hero-stats">
-              <div>
-                <div className="hero-stat-num">100%</div>
-                <div className="hero-stat-lbl">Ingredientes naturales</div>
-              </div>
-              <div>
-                <div className="hero-stat-num">{PRODUCT_COUNT}</div>
-                <div className="hero-stat-lbl">Productos disponibles</div>
-              </div>
-              <div>
-                <div className="hero-stat-num">{LOCATIONS.length}</div>
-                <div className="hero-stat-lbl">Puntos de venta</div>
-              </div>
-            </div>
+            <ul className="hero-benefits">
+              <li><span className="ico"><Icon name="leaf" size={18} /></span>Ingredientes 100% naturales</li>
+              <li><span className="ico"><Icon name="snow" size={18} /></span>Congelada, sin conservadores</li>
+              <li><span className="ico"><Icon name="box" size={18} /></span>Entregas en zona metropolitana de Guadalajara</li>
+            </ul>
           </div>
 
           <div className="hero-image-stack">
@@ -326,6 +335,34 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           )}
         </div>
       </div>
+
+      <section className="section how-section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Cómo funciona</div>
+              <h2 className="h-section" style={{ marginTop: 12 }}>De tu mensaje <em>a su plato</em>.</h2>
+            </div>
+          </div>
+          <ol className="how-grid">
+            {HOW_STEPS.map((st, i) => (
+              <li className="how-step" key={st.title}>
+                <span className="how-num" aria-hidden="true">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="how-cta">
+            <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
+              Calcula su porción <Icon name="calc" />
+            </button>
+            <a className="btn btn-ghost btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Escríbenos por WhatsApp <Icon name="wa" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
@@ -385,6 +422,44 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
               <div className="banner-mock-row"><span>Bolsas / mes</span><span>27</span></div>
               <div className="banner-mock-row"><span>Entrega a domicilio</span><span>GRATIS</span></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container faq-wrap">
+          <div>
+            <div className="eyebrow">Preguntas frecuentes</div>
+            <h2 className="h-section" style={{ marginTop: 12 }}>Lo que todos <em>nos preguntan</em>.</h2>
+            <p className="lead" style={{ marginTop: 16 }}>¿Tienes otra duda? Escríbenos y te contestamos.</p>
+            <a className="btn btn-outline" style={{ marginTop: 20, display: 'inline-flex', alignItems: 'center', gap: 8 }} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="wa" size={16} /> Preguntar por WhatsApp
+            </a>
+          </div>
+          <div className="faq-list">
+            {FAQS.map((f) => (
+              <details className="faq-item" key={f.q}>
+                <summary>{f.q}<span className="faq-plus" aria-hidden="true" /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="pv-band">
+            <div>
+              <div className="eyebrow">También en tienda</div>
+              <h2 className="h-section" style={{ marginTop: 12 }}>Encuéntranos en <em>{LOCATIONS.length} puntos de venta</em>.</h2>
+              <ul className="pv-chips">
+                {LOCATIONS.map((l) => <li key={l.id}>{l.name.replace('Hospital Veterinario ', '').replace(' Nieve de Garrafa', '')}</li>)}
+              </ul>
+            </div>
+            <button className="btn btn-primary btn-lg" onClick={() => setRoute('puntos')}>
+              Ver puntos de venta <Icon name="pin" />
+            </button>
           </div>
         </div>
       </section>

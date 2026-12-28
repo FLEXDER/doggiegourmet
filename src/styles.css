@@ -2689,3 +2689,86 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .wa-fab span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }
+
+
+/* ===== Inicio 2027: beneficios del hero, cómo funciona, preguntas, puntos de venta ===== */
+.hero-benefits {
+  list-style: none; margin: 40px 0 0; padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 14px 28px;
+}
+.hero-benefits li {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 15px; font-weight: 500; color: var(--brown);
+}
+.hero-benefits .ico {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--green-soft); color: var(--green-dark);
+}
+
+.how-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.how-step {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: 28px 28px 30px;
+}
+.how-num {
+  display: block; font-family: var(--font-serif); font-style: italic;
+  font-size: 72px; line-height: .9; color: var(--green);
+}
+.how-step h3 {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  letter-spacing: -0.02em; margin: 18px 0 8px; color: var(--brown);
+}
+.how-step p { font-size: 15.5px; line-height: 1.55; color: var(--brown-soft); margin: 0; }
+.how-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.how-cta .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.faq-list { border-top: 1px solid var(--line-strong); }
+.faq-item { border-bottom: 1px solid var(--line-strong); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px 4px; font-family: var(--font-display);
+  font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--brown);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 6px; }
+.faq-plus { position: relative; width: 16px; height: 16px; flex: none; }
+.faq-plus::before, .faq-plus::after {
+  content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 2px;
+  background: var(--green-dark); border-radius: 2px; transition: transform .2s ease;
+}
+.faq-plus::after { transform: rotate(90deg); }
+.faq-item[open] .faq-plus::after { transform: rotate(0deg); }
+.faq-item p { margin: 0; padding: 0 40px 24px 4px; font-size: 16px; line-height: 1.6; color: var(--brown-soft); }
+
+.pv-band {
+  background: var(--green-soft); border-radius: var(--r-xl);
+  padding: 48px 52px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
+.pv-chips { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-chips li {
+  font-size: 14px; font-weight: 500; color: var(--brown);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px;
+}
+.pv-band .btn { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 900px) {
+  .how-grid { grid-template-columns: 1fr; gap: 12px; }
+  .how-step { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; padding: 20px 22px; }
+  .how-num { grid-row: span 2; font-size: 56px; }
+  .how-step h3 { margin: 4px 0 6px; font-size: 19px; }
+  .how-cta .btn { width: 100%; justify-content: center; }
+  .faq-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .faq-item summary { font-size: 17px; padding: 18px 2px; }
+  .faq-item p { padding-right: 8px; }
+  .pv-band { flex-direction: column; align-items: flex-start; padding: 32px 24px; gap: 24px; }
+  .pv-band .btn { width: 100%; justify-content: center; }
+  .hero-benefits { margin-top: 24px; padding-top: 20px; flex-direction: column; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-plus::before, .faq-plus::after { transition: none; } }
