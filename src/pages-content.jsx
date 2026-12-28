@@ -367,7 +367,7 @@ export function AboutPage({ setRoute }) {
             <div className="process-step">
               <div className="step">PASO · 04</div>
               <h5>Congelado y envío</h5>
-              <p>Congelado a −18 °C, enviado en cadena fría a veterinarias y pet shops del país.</p>
+              <p>Congelado al instante, enviado en cadena fría a veterinarias y pet shops del país.</p>
             </div>
           </div>
         </div>
