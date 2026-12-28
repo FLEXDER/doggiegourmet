@@ -3,13 +3,46 @@ import { CartButton } from './cart-button';
 import { CartDrawer } from './cart-drawer';
 import { CartToast } from './cart-toast';
 import { Icon } from './icon';
+import { LOCATIONS } from './locations';
+import { PRODUCTS } from './data';
+
+// Total de productos del catálogo: sale de data.js para que no se desactualice.
+const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
+
+// Carga el widget de Instagram (Behold) solo cuando su sección está por verse,
+// para que no frene la carga inicial del sitio.
+function InstagramFeed() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const load = () => {
+      if (document.querySelector('script[data-behold]')) return;
+      const sc = document.createElement('script');
+      sc.type = 'module';
+      sc.src = 'https://w.behold.so/widget.js';
+      sc.dataset.behold = '1';
+      document.head.appendChild(sc);
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '600px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="ig-feed-wrap" ref={ref}>
+      <behold-widget feed-id="eAdNh8K4mRWl3EgaXtWn"></behold-widget>
+    </div>
+  );
+}
 
 const NAV_ITEMS = [
 { id: 'home', label: 'Inicio' },
 { id: 'products', label: 'Productos' },
 { id: 'about', label: 'Nosotros' },
 { id: 'puntos', label: 'Puntos de venta' },
-{ id: 'inventory', label: 'Reporte de Inventario' },
 { id: 'contact', label: 'Contacto' },
 { id: 'calculator', label: <>Calculadora <span translate="no">BARF</span></>, cta: true }];
 
@@ -53,6 +86,18 @@ export function Nav({ route, setRoute }) {
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/doggie_gourmet?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==';
 export const EMAIL = 'doggiegourmetmx@gmail.com';
+export const WHATSAPP_URL = 'https://wa.me/523318440265?text=' + encodeURIComponent('Hola, vi su página y quiero información sobre la BARF para mi mascota.');
+
+// Botón flotante de WhatsApp: visible en todo el sitio menos en el reporte de inventario.
+export function WhatsAppFab({ route }) {
+  if (route === 'inventory') return null;
+  return (
+    <a className="wa-fab" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+      <Icon name="wa" size={26} />
+      <span>WhatsApp</span>
+    </a>
+  );
+}
 
 export function Footer({ setRoute }) {
   return (
@@ -83,11 +128,14 @@ export function Footer({ setRoute }) {
             <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <Icon name="instagram" size={14} /> Instagram
             </a>
+            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <Icon name="wa" size={14} /> WhatsApp 33 1844 0265
+            </a>
             <a className="footer-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
         </div>
         <div className="footer-bot">
-          <span>© 2026 Doggie Gourmet · Hecho con cariño en México</span>
+          <span>© {new Date().getFullYear()} Doggie Gourmet · Hecho con cariño en México</span>
           <span className="mono">v 4.2 · <span translate="no">BARF</span> · PALETAS · PERFUME</span>
         </div>
       </div>
@@ -206,7 +254,7 @@ export function HomePage({ setRoute }) {
           <div>
             <div className="hero-eyebrow-row">
               <div className="dot" />
-              <span>Calcula tu dieta · Disponible en 3 puntos de venta</span>
+              <span>Calcula tu dieta · Disponible en {LOCATIONS.length} puntos de venta</span>
             </div>
             <h1 className="h-display">
               Comida <br /><em>Gourmet y natural</em><br />para tu mascota.
@@ -222,17 +270,20 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
                 Calcular porción <Icon name="calc" />
               </button>
             </div>
+            <a className="hero-wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="wa" size={18} /> ¿Prefieres que te ayudemos? Escríbenos por WhatsApp
+            </a>
             <div className="hero-stats">
               <div>
                 <div className="hero-stat-num">100%</div>
                 <div className="hero-stat-lbl">Ingredientes naturales</div>
               </div>
               <div>
-                <div className="hero-stat-num">15</div>
+                <div className="hero-stat-num">{PRODUCT_COUNT}</div>
                 <div className="hero-stat-lbl">Productos disponibles</div>
               </div>
               <div>
-                <div className="hero-stat-num">3+</div>
+                <div className="hero-stat-num">{LOCATIONS.length}</div>
                 <div className="hero-stat-lbl">Puntos de venta</div>
               </div>
             </div>
@@ -240,7 +291,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 
           <div className="hero-image-stack">
             <div className="hero-image-main">
-              <img src="assets/products/barf-premium-500.webp" alt="Premium BARF 500g" />
+              <img src="assets/hero/hero-akira.webp" alt="Akira, un shiba inu, frente a su plato de BARF Doggie Gourmet" fetchpriority="high" />
             </div>
             <div className="hero-image-tag">
               <div className="hero-image-tag-dot" />
@@ -289,9 +340,9 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           </div>
 
           <div className="cat-grid" ref={catGridRef}>
-            <CategoryCard num="01" title="BARF" count={5} img="assets/products/barf-original-500.webp" onClick={() => setRoute('products', 'barf')} />
-            <CategoryCard num="02" title="Paletas" count={4} img="assets/products/paleta-platano.webp" onClick={() => setRoute('products', 'paletas')} />
-            <CategoryCard num="03" title="Perfumes" count={6} img="assets/products/perfume-woof-girl.webp" onClick={() => setRoute('products', 'perfumes')} />
+            <CategoryCard num="01" title="BARF" count={PRODUCTS.barf.items.length} img="assets/products/barf-original-500.webp" onClick={() => setRoute('products', 'barf')} />
+            <CategoryCard num="02" title="Paletas" count={PRODUCTS.paletas.items.length} img="assets/products/paleta-platano.webp" onClick={() => setRoute('products', 'paletas')} />
+            <CategoryCard num="03" title="Perfumes" count={PRODUCTS.perfumes.items.length} img="assets/products/perfume-woof-girl.webp" onClick={() => setRoute('products', 'perfumes')} />
           </div>
           <CarouselDots targetRef={catGridRef} count={3} autoplayMs={5000} />
         </div>
@@ -371,9 +422,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           </div>
 
           {/* Widget de Behold (feed de Instagram) */}
-          <div className="ig-feed-wrap">
-            <behold-widget feed-id="eAdNh8K4mRWl3EgaXtWn"></behold-widget>
-          </div>
+          <InstagramFeed />
         </div>
       </section>
     </>);
@@ -382,7 +431,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 function CategoryCard({ num, title, count, img, onClick }) {
   return (
     <div className="cat-card" onClick={onClick}>
-      <img src={img} alt={title} />
+      <img src={img} alt={title} loading="lazy" decoding="async" />
       <div className="cat-card-overlay">
         <div className="cat-card-num">{num} / 03</div>
         <div className="cat-card-bottom">

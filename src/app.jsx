@@ -1,10 +1,26 @@
-import { useState as uS, useEffect as uE } from 'react';
-import { AboutPage, ProductsPage } from './pages-content';
-import { CalculatorPage } from './page-calculator';
-import { ContactPage } from './page-contact';
-import { Footer, HomePage, Nav } from './app-shell';
-import { InventoryPage } from './pages-inv';
-import { PuntosVentaPage } from './page-puntos';
+import { Suspense, lazy, useState as uS, useEffect as uE, useRef as uR } from 'react';
+import { initTracking, trackPageView } from './track';
+import { Footer, HomePage, Nav, WhatsAppFab } from './app-shell';
+
+// Cada página se descarga hasta que se visita: quien entra al Inicio ya no
+// baja el código del inventario, la calculadora ni el formulario de contacto.
+const ProductsPage = lazy(() => import('./pages-content').then((m) => ({ default: m.ProductsPage })));
+const AboutPage = lazy(() => import('./pages-content').then((m) => ({ default: m.AboutPage })));
+const CalculatorPage = lazy(() => import('./page-calculator').then((m) => ({ default: m.CalculatorPage })));
+const ContactPage = lazy(() => import('./page-contact').then((m) => ({ default: m.ContactPage })));
+const InventoryPage = lazy(() => import('./pages-inv').then((m) => ({ default: m.InventoryPage })));
+const PuntosVentaPage = lazy(() => import('./page-puntos').then((m) => ({ default: m.PuntosVentaPage })));
+
+// Título de la pestaña por página (también es lo que se ve al compartir o guardar el enlace).
+const TITLES = {
+  home: 'Doggie Gourmet — Alimento BARF, paletas y perfumes para tu mascota',
+  products: 'Productos — Doggie Gourmet',
+  about: 'Nosotros — Doggie Gourmet',
+  puntos: 'Puntos de venta — Doggie Gourmet',
+  calculator: 'Calculadora BARF — Doggie Gourmet',
+  contact: 'Contacto — Doggie Gourmet',
+  inventory: 'Reporte de inventario — Doggie Gourmet',
+};
 
 export function App() {
   const [route, setRouteRaw] = uS(() => {
@@ -25,6 +41,16 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // La primera vista la cuenta el píxel desde index.html; aquí van los cambios de página.
+  const firstView = uR(true);
+  uE(() => {
+    document.title = TITLES[route] || TITLES.home;
+    if (firstView.current) { firstView.current = false; return; }
+    trackPageView();
+  }, [route]);
+
+  uE(() => { initTracking(); }, []);
+
   let Page;
   if (route === 'products') Page = <ProductsPage setRoute={setRoute}/>;
   else if (route === 'about') Page = <AboutPage setRoute={setRoute}/>;
@@ -37,8 +63,11 @@ export function App() {
   return (
     <div className="app">
       <Nav route={route} setRoute={setRoute}/>
-      <div style={{flex: 1}}>{Page}</div>
+      <div style={{flex: 1, minHeight: '60vh'}}>
+        <Suspense fallback={null}>{Page}</Suspense>
+      </div>
       <Footer setRoute={setRoute}/>
+      <WhatsAppFab route={route}/>
     </div>
   );
 }

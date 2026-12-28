@@ -148,7 +148,7 @@ function ProductCard({ p, category }) {
     <article className="product-card">
       <div className={imgClass}>
         <span className={tagClass}>{p.tag}</span>
-        <img src={p.img} alt={p.name} />
+        <img src={p.img} alt={`${p.name} · ${p.size}`} loading="lazy" decoding="async" />
       </div>
       <div className="product-body">
         <div className="product-name">{p.name}</div>

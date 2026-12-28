@@ -64,7 +64,6 @@ export const INV_PRODUCT_SUGGESTIONS = Object.values(INV_PRODUCT_CATEGORIES)
  */
 export const INV_POS_LIST = [
   { id: 'vitalpets', name: 'VitalPets', business: 'Hospital Veterinario VitalPets' },
-  { id: 'animalia', name: 'Animalia', business: 'Animalia Clínica Veterinaria' },
   { id: 'wuftown', name: 'Wuftown', business: 'Wuftown' },
   { id: 'venelatto', name: 'Venelatto', business: 'Venelatto' },
   { id: 'paleteria-michoacana', name: 'Paletería La Michoacana', business: 'Paletería La Michoacana' },

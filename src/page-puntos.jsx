@@ -1,121 +1,6 @@
 import { useMemo as useMemoP, useState as useStateP, useEffect as useEffectP, useRef as useRefP } from 'react';
+import { LOCATIONS } from './locations';
 
-export const LOCATIONS = [
-  {
-    id: 'vitalpets',
-    name: 'Hospital Veterinario VitalPets',
-    category: 'Hospital veterinario',
-    rating: 4.5,
-    reviews: 292,
-    image: 'assets/locations/vitalpets.webp',
-    blurb: 'Punto de venta con catálogo completo Doggie Gourmet, ideal para encontrar nuestra línea de productos en un entorno profesional y confiable.',
-    inventory: 'Catálogo completo',
-    featured: true,
-    addressLine: 'Tepeyac',
-    address: 'Av. Tepeyac 4153',
-    city: 'Zapopan, Jalisco',
-    phone: '33 3121 6772',
-    phoneIntl: '523331216772',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Hospital+Veterinario+VitalPets+Av+Tepeyac+4153+Zapopan',
-  },
-  {
-    id: 'animalia',
-    name: 'Animalia Clínica Veterinaria',
-    category: 'Clínica veterinaria',
-    rating: 4.4,
-    reviews: 181,
-    image: 'assets/locations/animalia.webp',
-    blurb: 'Punto de venta con catálogo completo Doggie Gourmet dentro de una clínica veterinaria de confianza en la zona de Francisco Villa.',
-    inventory: 'Catálogo completo',
-    featured: true,
-    addressLine: 'Francisco Villa',
-    address: 'Av. Valdepeñas 2796',
-    city: 'Zapopan, Jalisco',
-    phone: '33 3834 9935',
-    phoneIntl: '523338349935',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Animalia+Cl%C3%ADnica+Veterinaria+Av+Valdepe%C3%B1as+2796+Zapopan',
-  },
-  {
-    id: 'wuftown',
-    name: 'Wuftown',
-    category: 'Estética canina + cafetería',
-    rating: 5.0,
-    reviews: 22,
-    image: 'assets/locations/wuftown.webp',
-    blurb: 'Un espacio pet friendly donde puedes encontrar productos Doggie Gourmet mientras cuidas y consientes a tu mascota.',
-    inventory: 'Paletas y snacks',
-    addressLine: 'Colonia Americana',
-    address: 'C. José María Morelos 1862',
-    city: 'Guadalajara, Jalisco',
-    phone: '33 1900 8078',
-    phoneIntl: '523319008078',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Wuftown+pet+salon+coffee+Morelos+1862+Guadalajara',
-  },
-  {
-    id: 'venelatto',
-    name: 'Venelatto',
-    category: 'Heladería',
-    rating: 4.6,
-    reviews: 38,
-    image: 'assets/locations/venelatto.webp',
-    blurb: 'Disfruta de una buena nieve mientras tu perro hace lo mismo con nuestras paletas y snacks congelados Doggie Gourmet.',
-    inventory: 'Paletas y snacks',
-    addressLine: 'Plaza Terranova',
-    address: 'Herrera y Cairo 2810, Local J4–J5',
-    city: 'Guadalajara, Jalisco',
-    phone: '33 1880 9946',
-    phoneIntl: '523318809946',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Venelatto+Plaza+Terranova+Herrera+y+Cairo+2810+Guadalajara',
-  },
-  {
-    id: 'paleteria-michoacana',
-    name: 'Paletería La Michoacana',
-    category: 'Heladería',
-    rating: 4.3,
-    reviews: 32,
-    image: 'assets/locations/paleteria-michoacana.webp',
-    blurb: 'Un clásico de Lomas Universidad para refrescarte con paletas, nieves y aguas frescas, ahora también con paletas y snacks congelados Doggie Gourmet para tu perro.',
-    inventory: 'Paletas y snacks',
-    addressLine: 'Lomas Universidad',
-    address: 'Rosario Castellanos 6042, Local 4',
-    city: 'Zapopan, Jalisco',
-    phone: '33 1833 9592',
-    phoneIntl: '523318339592',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Paleter%C3%ADa+La+Michoacana+Rosario+Castellanos+6042+Lomas+Universidad+Zapopan',
-  },
-  {
-    id: 'gran-michoacana',
-    name: 'La Gran Michoacana',
-    category: 'Heladería',
-    rating: 4.8,
-    reviews: 18,
-    image: 'assets/locations/gran-michoacana.webp',
-    blurb: 'Paletas, nieves y aguas frescas para toda la familia, incluyendo nuestras paletas y snacks congelados Doggie Gourmet para los más consentidos de cuatro patas.',
-    inventory: 'Paletas y snacks',
-    addressLine: 'Rinconada de la Calma',
-    address: 'Av. Conchita s/n',
-    city: 'Zapopan, Jalisco',
-    phone: '33 1610 7317',
-    phoneIntl: '523316107317',
-    maps: 'https://www.google.com/maps/search/?api=1&query=La+Gran+Michoacana+Av+Conchita+Rinconada+de+la+Calma+Zapopan',
-  },
-  {
-    id: 'hielito-lindo',
-    name: 'Hielito Lindo Nieve de Garrafa',
-    category: 'Heladería',
-    rating: 4.9,
-    reviews: 96,
-    image: 'assets/locations/hielito-lindo.webp',
-    blurb: 'Nieve de garrafa artesanal en Plaza de Asís, ahora también con paletas y snacks congelados Doggie Gourmet para que tu perro se anime al paseo.',
-    inventory: 'Paletas y snacks',
-    addressLine: 'Plaza de Asís',
-    address: 'Av. Inglaterra 6765',
-    city: 'Zapopan, Jalisco',
-    phone: '33 2615 6494',
-    phoneIntl: '523326156494',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Hielito+Lindo+Nieve+De+Garrafa+Av+Inglaterra+6765+Plaza+de+Asis+Zapopan',
-  },
-];
 
 function StarRow({ rating }) {
   // Render 5 stars: full / half / empty based on rating value
@@ -151,18 +36,22 @@ function LocationCard({ loc, index }) {
       {loc.featured && <span className="puntos-badge">Catálogo completo</span>}
       <div
         className="puntos-card-img"
-        style={{ backgroundImage: `url('${loc.image}')` }}
+        style={loc.image
+          ? { backgroundImage: `url('${loc.image}')` }
+          : { backgroundImage: "url('assets/brand/isotipo.png')", backgroundSize: '22%', backgroundColor: '#EAF0DC' }}
         role="img"
         aria-label={loc.name}
       />
       <div className="puntos-card-body">
         <div className="puntos-card-cat">{loc.category}</div>
         <h3 className="puntos-card-name">{loc.name}</h3>
-        <div className="puntos-rating">
-          <StarRow rating={loc.rating}/>
-          <span className="puntos-rating-num">{loc.rating.toFixed(1)}</span>
-          <span className="puntos-rating-count">· {loc.reviews} opiniones</span>
-        </div>
+        {loc.rating ? (
+          <div className="puntos-rating">
+            <StarRow rating={loc.rating}/>
+            <span className="puntos-rating-num">{loc.rating.toFixed(1)}</span>
+            <span className="puntos-rating-count">· {loc.reviews} opiniones</span>
+          </div>
+        ) : null}
         <p className="puntos-card-blurb">{loc.blurb}</p>
         <div className="puntos-card-meta">
           <div className="puntos-meta-row">
@@ -178,10 +67,12 @@ function LocationCard({ loc, index }) {
               {loc.city}
             </span>
           </div>
-          <div className="puntos-meta-row">
-            <span className="puntos-meta-label">Teléfono</span>
-            <a className="puntos-meta-value puntos-phone" href={`tel:+${loc.phoneIntl}`}>{loc.phone}</a>
-          </div>
+          {loc.phone ? (
+            <div className="puntos-meta-row">
+              <span className="puntos-meta-label">Teléfono</span>
+              <a className="puntos-meta-value puntos-phone" href={`tel:+${loc.phoneIntl}`}>{loc.phone}</a>
+            </div>
+          ) : null}
         </div>
         <div className="puntos-actions">
           <a className="puntos-btn puntos-btn-primary" href={directions} target="_blank" rel="noopener noreferrer">
@@ -199,7 +90,7 @@ function LocationCard({ loc, index }) {
 export function PuntosVentaPage({ setRoute }) {
   const stats = useMemoP(() => ({
     locations: LOCATIONS.length,
-    cities: new Set(LOCATIONS.map(l => l.city.split(',')[1].trim())).size,
+    cities: new Set(LOCATIONS.map(l => l.city.split(',')[0].trim())).size,
   }), []);
 
   // Tracking del slide activo para los dots del carrusel mobile.
@@ -258,7 +149,7 @@ export function PuntosVentaPage({ setRoute }) {
               </div>
               <div className="puntos-stat">
                 <div className="puntos-stat-num">{stats.cities}</div>
-                <div className="puntos-stat-lbl">Ciudad</div>
+                <div className="puntos-stat-lbl">{stats.cities === 1 ? 'Ciudad' : 'Ciudades'}</div>
               </div>
               <div className="puntos-stat">
                 <div className="puntos-stat-num">100%</div>
