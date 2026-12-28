@@ -423,17 +423,20 @@ export function HomePage({ setRoute }) {
               </button>
             </div>
             <div className="paw-photo" role="img" aria-label="Akira mordiendo una paleta con forma de huella">
-              <svg viewBox="-6 -6 116 116" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <svg viewBox="0 0 760 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
                 <defs>
-                  <clipPath id="dg-paw" transform="rotate(62 50 55)">
-                      <ellipse cx="15" cy="44" rx="12" ry="15" transform="rotate(-24 15 44)" />
-                      <ellipse cx="36" cy="21" rx="12.500" ry="16.500" transform="rotate(-8 36 21)" />
-                      <ellipse cx="64" cy="21" rx="12.500" ry="16.500" transform="rotate(8 64 21)" />
-                      <ellipse cx="85" cy="44" rx="12" ry="15" transform="rotate(24 85 44)" />
-                      <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
+                  <clipPath id="dg-paw-pad" transform="translate(0 660) rotate(-90) scale(8)">
+                    <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
+                  </clipPath>
+                  <clipPath id="dg-paw-toes" transform="translate(0 660) rotate(-90) scale(8)">
+                    <ellipse cx="15" cy="44" rx="11.500" ry="14.500" transform="rotate(-24 15 44)" />
+                    <ellipse cx="36" cy="22" rx="12" ry="16" transform="rotate(-8 36 22)" />
+                    <ellipse cx="64" cy="22" rx="12" ry="16" transform="rotate(8 64 22)" />
+                    <ellipse cx="85" cy="44" rx="11.500" ry="14.500" transform="rotate(24 85 44)" />
                   </clipPath>
                 </defs>
-                <image href="assets/home/paleta.webp" x="-17.500" y="-39.300" width="128" height="192" preserveAspectRatio="none" clipPath="url(#dg-paw)" />
+                <image href="assets/home/paletas-plato.webp" x="-140" y="-330" width="800" height="1091" preserveAspectRatio="none" clipPath="url(#dg-paw-toes)" />
+                <image href="assets/home/paleta.webp" x="155" y="-315" width="736" height="1104" preserveAspectRatio="none" clipPath="url(#dg-paw-pad)" />
               </svg>
             </div>
           </div>
