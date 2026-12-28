@@ -36,14 +36,6 @@ function IngredientItem({ g }) {
   );
 }
 
-// Huella del bloque de paletas: la almohadilla lleva la foto y cada dedo un sabor.
-const PAW_FLAVORS = [
-  { name: 'Plátano', cx: 15, cy: 44, rx: 11.5, ry: 14.5, rot: -24, bg: '#F9F3EB', fg: '#4A3B10' },
-  { name: 'Zanahoria', cx: 36, cy: 22, rx: 12, ry: 16, rot: -8, bg: '#D9742A', fg: '#FFFFFF' },
-  { name: 'Pollo', cx: 64, cy: 22, rx: 12, ry: 16, rot: 8, bg: '#4A3B10', fg: '#F9F3EB' },
-  { name: 'Hígado', cx: 85, cy: 44, rx: 11.5, ry: 14.5, rot: 24, bg: '#5C7A2F', fg: '#FFFFFF' },
-];
-
 // Preguntas frecuentes (Inicio). Las respuestas salen de materiales ya aprobados por la marca.
 const FAQS = [
   { q: '¿Qué es la dieta BARF?', a: 'Es alimentación cruda y biológicamente apropiada. La nuestra lleva carne, verduras y suplementos, y llega congelada.' },
@@ -416,30 +408,10 @@ export function HomePage({ setRoute }) {
       <section className="section ingr-section">
         <div className="container">
           <div className="ingr-head">
-            <div className="ingr-seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="60" fill="#EEB24B" />
-                <g className="ingr-seal-spin">
-                  <path id="dg-seal-arc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" fill="none" />
-                  <text><textPath href="#dg-seal-arc" startOffset="0" textLength="270" lengthAdjust="spacing">100% NATURAL · 100% NATURAL · 100% NATURAL ·</textPath></text>
-                </g>
-                <circle cx="60" cy="60" r="30" fill="none" stroke="#4A3B10" strokeWidth="1" strokeDasharray="1.5 3.5" strokeLinecap="round" />
-                <g transform="translate(40 39) scale(.4)" fill="#4A3B10">
-                  <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
-                  <ellipse cx="15" cy="44" rx="11.5" ry="14.5" transform="rotate(-24 15 44)" />
-                  <ellipse cx="36" cy="22" rx="12" ry="16" transform="rotate(-8 36 22)" />
-                  <ellipse cx="64" cy="22" rx="12" ry="16" transform="rotate(8 64 22)" />
-                  <ellipse cx="85" cy="44" rx="11.5" ry="14.5" transform="rotate(24 85 44)" />
-                </g>
-              </svg>
-            </div>
-            <div className="ingr-burst" aria-hidden="true">
-              <svg viewBox="0 0 100 100"><path d="M50.0 0.0 L59.7 7.6 L71.7 5.0 L77.1 16.0 L89.1 18.8 L89.2 31.1 L98.7 38.9 L93.5 50.0 L98.7 61.1 L89.2 68.9 L89.1 81.2 L77.1 84.0 L71.7 95.0 L59.7 92.4 L50.0 100.0 L40.3 92.4 L28.3 95.0 L22.9 84.0 L10.9 81.2 L10.8 68.9 L1.3 61.1 L6.5 50.0 L1.3 38.9 L10.8 31.1 L10.9 18.8 L22.9 16.0 L28.3 5.0 L40.3 7.6Z" /></svg>
-              <span><b>0</b>conservadores</span>
-            </div>
-            <span className="sr-only">100% natural, sin conservadores.</span>
             <h2 className="ingr-word">ingredientes</h2>
             <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
+            <img className="ingr-sticker ingr-sticker-a" src="assets/home/sello-natural.webp" alt="100% natural" loading="lazy" decoding="async" />
+            <img className="ingr-sticker ingr-sticker-b" src="assets/home/sello-conservadores.webp" alt="Sin conservadores" loading="lazy" decoding="async" />
           </div>
           <div className="ingr-grid" ref={ingrRef}>
             {ingrLines.box ? (
@@ -489,20 +461,18 @@ export function HomePage({ setRoute }) {
                 Ver las paletas <Icon name="arrow" />
               </button>
             </div>
-            <div className="paw-art">
-              <svg viewBox="-4 -2 108 102" role="img" aria-label="Akira mordiendo una paleta, dentro de una huella con los cuatro sabores">
+            <div className="paw-photo">
+              <svg viewBox="0 0 760 520" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Akira mordiendo una paleta, vista a través de una huella">
                 <defs>
-                  <clipPath id="dg-paw-pad">
+                  <clipPath id="dg-paw-win" transform="translate(0 660) rotate(-90) scale(8)">
                     <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
+                    <ellipse cx="15" cy="44" rx="11.5" ry="14.5" transform="rotate(-24 15 44)" />
+                    <ellipse cx="36" cy="22" rx="12" ry="16" transform="rotate(-8 36 22)" />
+                    <ellipse cx="64" cy="22" rx="12" ry="16" transform="rotate(8 64 22)" />
+                    <ellipse cx="85" cy="44" rx="11.5" ry="14.5" transform="rotate(24 85 44)" />
                   </clipPath>
                 </defs>
-                {PAW_FLAVORS.map((f) => (
-                  <g key={f.name} transform={`rotate(${f.rot} ${f.cx} ${f.cy})`}>
-                    <ellipse cx={f.cx} cy={f.cy} rx={f.rx} ry={f.ry} fill={f.bg} />
-                    <text x={f.cx} y={f.cy + 1.3} textAnchor="middle" fill={f.fg}>{f.name}</text>
-                  </g>
-                ))}
-                <image href="assets/home/paleta.webp" x="9" y="4" width="82" height="123" preserveAspectRatio="none" clipPath="url(#dg-paw-pad)" />
+                <image href="assets/home/paleta.webp" x="83" y="-356" width="700" height="1050" preserveAspectRatio="none" clipPath="url(#dg-paw-win)" />
               </svg>
             </div>
           </div>
