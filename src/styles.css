@@ -3010,3 +3010,26 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .calc-band-btn { width: 100%; justify-content: center; }
   .calc-band-chips li { font-size: 13px; }
 }
+
+/* Burbuja de vidrio que se desliza entre pestañas */
+.nav-bubble { display: none; }
+@media (min-width: 881px) and (hover: hover) {
+  .nav-links { position: relative; }
+  .nav-bubble {
+    display: block; position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 999px; opacity: 0;
+    background: linear-gradient(180deg, rgba(115,150,60,.16), rgba(115,150,60,.07));
+    border: 1px solid rgba(115,150,60,.2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 4px 12px rgba(74,59,16,.08);
+    transition: transform .38s cubic-bezier(.3,1.35,.5,1), width .38s cubic-bezier(.3,1.35,.5,1), height .2s ease, opacity .25s ease;
+  }
+  .nav-bubble.on { opacity: 1; }
+  .nav--over .nav-bubble {
+    background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.12));
+    border-color: rgba(255,255,255,.42);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.15), 0 6px 16px rgba(20,15,5,.22);
+  }
+  .nav-links .nav-link { position: relative; z-index: 1; border-radius: 999px; }
+  .nav-links .nav-link:not(.nav-link-cta):hover,
+  .nav--over .nav-links .nav-link:not(.nav-link-cta):hover { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-bubble { transition: opacity .2s ease; } }

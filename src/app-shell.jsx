@@ -111,6 +111,19 @@ export function Nav({ route, setRoute }) {
     return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
   }, [route]);
 
+  // Burbuja de vidrio que se desliza entre las pestañas siguiendo el mouse (solo escritorio).
+  const linksRef = useRef(null);
+  const [bubble, setBubble] = useState({ x: 0, y: 0, w: 0, h: 0, on: false });
+  const moveBubble = (e) => {
+    const nav = linksRef.current;
+    const el = e.target.closest ? e.target.closest('.nav-link') : null;
+    if (!nav || !el || el.classList.contains('nav-link-cta') || window.innerWidth <= 880) { setBubble((b) => ({ ...b, on: false })); return; }
+    const n = nav.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setBubble({ x: r.left - n.left - nav.clientLeft, y: r.top - n.top - nav.clientTop, w: r.width, h: r.height, on: true });
+  };
+  const hideBubble = () => setBubble((b) => ({ ...b, on: false }));
+
   return (
     <>
       <header className={`nav ${route === 'home' ? 'nav--home' : ''} ${overHero && !open ? 'nav--over' : ''}`}>
@@ -122,7 +135,9 @@ export function Nav({ route, setRoute }) {
               <div className="nav-brand-sub">Alimento · Estilo de vida</div>
             </div>
           </div>
-          <nav className={`nav-links ${open ? 'open' : ''}`}>
+          <nav className={`nav-links ${open ? 'open' : ''}`} ref={linksRef} onMouseOver={moveBubble} onMouseLeave={hideBubble}>
+            <span className={`nav-bubble ${bubble.on ? 'on' : ''}`} aria-hidden="true"
+              style={{ width: bubble.w, height: bubble.h, transform: `translate(${bubble.x}px, ${bubble.y}px)` }} />
             {NAV_ITEMS.map((item) =>
             <button key={item.id}
             className={`nav-link ${item.cta ? 'nav-link-cta' : ''} ${route === item.id ? 'active' : ''}`}
