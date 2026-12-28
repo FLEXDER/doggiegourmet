@@ -6,6 +6,55 @@ import { Icon } from './icon';
 import { LOCATIONS } from './locations';
 import { PRODUCTS } from './data';
 
+// Pasos de "Cómo funciona" (Inicio).
+const HOW_STEPS = [
+  { title: 'Calcula su porción', text: 'Dinos su peso, edad y actividad. En un minuto sabes cuántos gramos necesita al día.' },
+  { title: 'Escríbenos por WhatsApp', text: 'Te confirmamos cantidad, total y día de entrega.' },
+  { title: 'Recíbela congelada', text: 'A domicilio o en un punto de venta. Directo a tu congelador.' },
+];
+
+// Ingredientes de la BARF Original (los mismos del tríptico y del carrusel "Esto es lo que lleva").
+const INGREDIENTS = [
+  { id: 'pollo', name: 'Pechuga de pollo', note: 'Proteínas' },
+  { id: 'hueso', name: 'Hueso carnoso triturado', note: 'Calcio y fósforo' },
+  { id: 'verduras', name: 'Verduras de temporada', note: 'Fibra y vitaminas' },
+  { id: 'frutas', name: 'Frutas frescas', note: 'Vitaminas' },
+  { id: 'arroz', name: 'Arroz integral', note: 'Energía y fibra' },
+  { id: 'avena', name: 'Avena', note: 'Fibra' },
+  { id: 'aceites', name: 'Aceites naturales', note: 'Grasas' },
+];
+
+function IngredientItem({ g }) {
+  return (
+    <li className="ingr-item">
+      <img className="ingr-pic" src={`assets/home/ing-${g.id}.webp`} alt="" loading="lazy" decoding="async" />
+      <div className="ingr-txt">
+        <strong>{g.name}</strong>
+        <span>{g.note}</span>
+      </div>
+    </li>
+  );
+}
+
+// Por qué Doggie Gourmet (Inicio).
+const WHY_POINTS = [
+  { t: 'Ingredientes íntegros', d: 'Carnes y verduras de origen único. Sin rellenos, subproductos ni conservadores artificiales.' },
+  { t: 'Formulado por veterinarios', d: 'Cada receta está aprobada por nutriólogos veterinarios certificados para alimentación diaria.' },
+  { t: 'Cadena fría', d: 'Congelado al instante y entregado en nuestras hieleras especializadas, para que llegue tal como lo preparamos.' },
+  { t: 'Hasta tu puerta, gratis', d: 'Entrega a domicilio sin costo en la zona metropolitana de Guadalajara, Puerto Vallarta y Nuevo Vallarta.' },
+];
+
+// Preguntas frecuentes (Inicio). Las respuestas salen de materiales ya aprobados por la marca.
+const FAQS = [
+  { q: '¿Qué es la dieta BARF?', a: 'Es alimentación cruda y biológicamente apropiada. La nuestra lleva carne, verduras y suplementos, y llega congelada.' },
+  { q: '¿Cuánto le doy?', a: 'Depende de su peso, edad y nivel de actividad. Nuestra calculadora te da los gramos al día y cuántas bolsas necesita al mes.' },
+  { q: '¿Cómo lo cambio de croquetas a BARF?', a: 'Poco a poco, en 8 días: 25% de BARF los días 1 y 2, 50% del día 3 al 5, 75% los días 6 y 7, y 100% a partir del día 8.' },
+  { q: '¿Cómo se guarda?', a: 'Siempre en el congelador hasta usarla. Ya descongelada, dura máximo 3 días en el refrigerador.' },
+  { q: '¿Y si es cachorro?', a: 'Primero platícalo con tu veterinario: está creciendo y sus necesidades son distintas. Con su visto bueno, te ayudamos a calcular la porción.' },
+  { q: '¿A dónde entregan?', a: 'En la zona metropolitana de Guadalajara, Puerto Vallarta y Nuevo Vallarta, con entrega gratis. Mándanos tu colonia y te confirmamos.' },
+  { q: '¿Tienen alimento para gatos?', a: 'Sí: BARF Gatos, en presentación de 250 g.' },
+];
+
 // Total de productos del catálogo: sale de data.js para que no se desactualice.
 const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
 
@@ -50,9 +99,21 @@ const NAV_ITEMS = [
 export function Nav({ route, setRoute }) {
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+
+  // En el Inicio, el menú va transparente sobre la foto hasta que se baja casi una pantalla.
+  const [overHero, setOverHero] = useState(route === 'home');
+  useEffect(() => {
+    if (route !== 'home') { setOverHero(false); return; }
+    const check = () => setOverHero(window.scrollY < window.innerHeight - 96);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [route]);
+
   return (
     <>
-      <header className="nav">
+      <header className={`nav ${route === 'home' ? 'nav--home' : ''} ${overHero && !open ? 'nav--over' : ''}`}>
         <div className="container nav-inner">
           <div className="nav-brand" onClick={() => {setRoute('home');setOpen(false);}}>
             <img src="assets/brand/isotipo.png" alt="Doggie Gourmet" />
@@ -125,10 +186,10 @@ export function Footer({ setRoute }) {
             <h5>Conecta</h5>
             <button className="footer-link" onClick={() => setRoute('about')}>Nosotros</button>
             <button className="footer-link" onClick={() => setRoute('contact')}>Contacto</button>
-            <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Icon name="instagram" size={14} /> Instagram
             </a>
-            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Icon name="wa" size={14} /> WhatsApp 33 1844 0265
             </a>
             <a className="footer-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -245,94 +306,171 @@ function CarouselDots({ targetRef, count, autoplayMs = 0 }) {
 
 export function HomePage({ setRoute }) {
   const catGridRef = useRef(null);
-  const whyGridRef = useRef(null);
+
+  // Ingredientes: líneas finas que unen cada ingrediente con el borde del plato.
+  // Se calculan con las posiciones reales para que queden bien a cualquier ancho.
+  const ingrRef = useRef(null);
+  const [ingrLines, setIngrLines] = useState({ box: null, items: [] });
+  useEffect(() => {
+    const grid = ingrRef.current;
+    if (!grid) return;
+    const calc = () => {
+      const plateEl = grid.querySelector('.ingr-plate');
+      if (!plateEl || window.innerWidth <= 900) { setIngrLines({ box: null, items: [] }); return; }
+      const g = grid.getBoundingClientRect();
+      const p = plateEl.getBoundingClientRect();
+      const cx = p.left + p.width / 2 - g.left;
+      const cy = p.top + p.height / 2 - g.top;
+      const r = (p.width / 2) * 0.97;
+      const items = [...grid.querySelectorAll('.ingr-pic')].map((el) => {
+        const b = el.getBoundingClientRect();
+        const onLeft = b.left + b.width / 2 < p.left + p.width / 2;
+        const x1 = (onLeft ? b.right + 12 : b.left - 12) - g.left;
+        const y1 = b.top + b.height / 2 - g.top;
+        const a = Math.atan2((y1 - cy) * 0.55, x1 - cx);
+        const x2 = cx + Math.cos(a) * r;
+        const y2 = cy + Math.sin(a) * r;
+        const mx = (x1 + x2) / 2;
+        const f = (n) => Math.round(n * 10) / 10;
+        return { d: `M${f(x1)} ${f(y1)} C${f(mx)} ${f(y1)} ${f(mx)} ${f(y2)} ${f(x2)} ${f(y2)}`, x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
+      });
+      setIngrLines({ box: { w: Math.round(g.width), h: Math.round(g.height) }, items });
+    };
+    calc();
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(calc) : null;
+    if (ro) ro.observe(grid);
+    window.addEventListener('resize', calc);
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', calc); };
+  }, []);
+
+  // Portada: mientras se hace scroll, la foto se aleja y se oscurece y el texto
+  // se desvanece; el resto de la página sube encima como una hoja.
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight || 1)));
+      el.style.setProperty('--p', p.toFixed(4));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-eyebrow-row">
-              <div className="dot" />
-              <span>Calcula tu dieta · Disponible en {LOCATIONS.length} puntos de venta</span>
-            </div>
-            <h1 className="h-display">
-              Comida <br /><em>Gourmet y natural</em><br />para tu mascota.
-            </h1>
-            <p className="lead" style={{ marginTop: 24 }}>Somos una empresa dedicada a ofrecer alimento congelado para perros basado en la dieta <span translate="no">BARF</span>, diseñada para replicar una
-alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de vida de los perritos a través de una nutrición saludable y personalizada.
+      <section className="hx" ref={heroRef}>
+        <picture className="hx-bg">
+          <source media="(max-width: 820px)" srcSet="assets/hero/hero-akira.webp" />
+          <img src="assets/hero/hero-critico.webp" alt="Akira, un shiba inu, mira su plato de BARF Doggie Gourmet" fetchpriority="high" />
+        </picture>
+        <div className="hx-shade" />
+        <div className="container hx-inner">
+          <div className="hx-top">
+            <div className="hx-eyebrow">Alimento <span translate="no">BARF</span> · Guadalajara y Puerto Vallarta</div>
+            <h1 className="hx-title">El crítico más exigente <em>ya dio su veredicto.</em></h1>
+          </div>
+          <div className="hx-bot">
+            <p className="hx-lead">
+              Comida gourmet y natural para tu mascota. Dinos cuánto pesa y te decimos cuánta <span translate="no">BARF</span> necesita; te la llevamos congelada a tu casa.
             </p>
-            <div className="hero-cta-row">
-              <button className="btn btn-primary btn-lg" onClick={() => setRoute('products')}>
+            <div className="hx-cta">
+              <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
+                Calcula su porción <Icon name="calc" />
+              </button>
+              <button className="btn btn-lg hx-btn-ghost" onClick={() => setRoute('products')}>
                 Ver el catálogo <Icon name="arrow" />
               </button>
-              <button className="btn btn-ghost btn-lg" onClick={() => setRoute('calculator')}>
-                Calcular porción <Icon name="calc" />
-              </button>
-            </div>
-            <a className="hero-wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              <Icon name="wa" size={18} /> ¿Prefieres que te ayudemos? Escríbenos por WhatsApp
-            </a>
-            <div className="hero-stats">
-              <div>
-                <div className="hero-stat-num">100%</div>
-                <div className="hero-stat-lbl">Ingredientes naturales</div>
-              </div>
-              <div>
-                <div className="hero-stat-num">{PRODUCT_COUNT}</div>
-                <div className="hero-stat-lbl">Productos disponibles</div>
-              </div>
-              <div>
-                <div className="hero-stat-num">{LOCATIONS.length}</div>
-                <div className="hero-stat-lbl">Puntos de venta</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-image-stack">
-            <div className="hero-image-main">
-              <img src="assets/hero/hero-akira.webp" alt="Akira, un shiba inu, frente a su plato de BARF Doggie Gourmet" fetchpriority="high" />
-            </div>
-            <div className="hero-image-tag">
-              <div className="hero-image-tag-dot" />
-              <div className="hero-image-tag-text">
-                <strong>Congelado en su punto</strong>
-                <small>−18 °C · entrega en cadena fría</small>
-              </div>
-            </div>
-            <div className="hero-image-badge">
-              <div className="ico">★</div>
-              <div className="lbl">Formulado por nutriólogos veterinarios desde 2024.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="strip">
-        <div className="strip-inner">
-          {Array.from({ length: 4 }).map((_, k) =>
-          <div className="strip-set" key={k} aria-hidden={k > 0 ? 'true' : undefined}>
-              <span className="strip-item">100% Natural</span>
-              <span className="strip-dot" />
-              <span className="strip-item">Alimento <em translate="no">BARF</em></span>
-              <span className="strip-dot" />
-              <span className="strip-item">Paletas Congeladas</span>
-              <span className="strip-dot" />
-              <span className="strip-item">Perfumes <em>Pet-safe</em></span>
-              <span className="strip-dot" />
-              <span className="strip-item">Hecho en México</span>
-              <span className="strip-dot" />
+      <div className="home-sheet">
+
+
+      <section className="section ingr-section">
+        <div className="container">
+          <div className="ingr-head">
+            <h2 className="ingr-word">ingredientes</h2>
+            <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
+          </div>
+          <div className="ingr-grid" ref={ingrRef}>
+            {ingrLines.box ? (
+              <svg className="ingr-lines" width={ingrLines.box.w} height={ingrLines.box.h} viewBox={`0 0 ${ingrLines.box.w} ${ingrLines.box.h}`} aria-hidden="true">
+                {ingrLines.items.map((l, k) => (
+                  <g key={k}>
+                    <path d={l.d} />
+                    <circle className="from" cx={l.x1} cy={l.y1} r="3" />
+                    <circle className="to" cx={l.x2} cy={l.y2} r="5" />
+                  </g>
+                ))}
+              </svg>
+            ) : null}
+            <ul className="ingr-col ingr-col-l">
+              {INGREDIENTS.slice(0, 4).map((g) => <IngredientItem key={g.id} g={g} />)}
+            </ul>
+            <div className="ingr-plate">
+              <img src="assets/home/plato.webp" alt="Plato de BARF Original Doggie Gourmet visto desde arriba" loading="lazy" decoding="async" />
             </div>
-          )}
+            <ul className="ingr-col ingr-col-r">
+              {INGREDIENTS.slice(4).map((g) => <IngredientItem key={g.id} g={g} />)}
+            </ul>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="eat-band">
+            <img src="assets/home/comiendo.webp" alt="Akira comiendo su plato de BARF" loading="lazy" decoding="async" />
+            <div className="eat-band-text">
+              <h2>Plato limpio, <em>todos los días.</em></h2>
+              <p>Descongela solo lo que vas a usar, sirve y listo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section how-section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Cómo funciona</div>
+              <h2 className="h-section" style={{ marginTop: 12 }}>De tu mensaje <em>a su plato</em>.</h2>
+            </div>
+          </div>
+          <ol className="how-grid">
+            {HOW_STEPS.map((st, i) => (
+              <li className="how-step" key={st.title}>
+                <span className="how-num" aria-hidden="true">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="how-cta">
+            <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
+              Calcula su porción <Icon name="calc" />
+            </button>
+            <a className="btn btn-ghost btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Escríbenos por WhatsApp <Icon name="wa" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">Tres Líneas · Un Estándar</div>
-              <h2 className="h-section" style={{ marginTop: 12 }}>Cada comida, premio y ritual <em>cubierto</em>.</h2>
+              <div className="eyebrow">Tres líneas · Un estándar</div>
+              <h2 className="h-band">Comida, premio <em>y ritual.</em></h2>
             </div>
             <button className="section-head-link" onClick={() => setRoute('products')}>
               Ver catálogo completo <Icon name="arrow" size={14} />
@@ -350,41 +488,85 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 
       <section className="section section-tight">
         <div className="container">
-          <div className="section-head">
-            <div>
+          <div className="why2">
+            <div className="why2-head">
               <div className="eyebrow">¿Por qué Doggie Gourmet?</div>
-              <h2 className="h-section" style={{ marginTop: 12 }}>La diferencia se nota <em>en el plato</em>.</h2>
+              <h2 className="h-band">La diferencia se nota <em>en el plato.</em></h2>
             </div>
+            <ol className="why2-list">
+              {WHY_POINTS.map((w, k) => (
+                <li key={w.t}>
+                  <span className="why2-num">{String(k + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{w.t}</h3>
+                    <p>{w.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="why-grid" ref={whyGridRef}>
-            <div className="why-cell"><div className="ico"><Icon name="leaf" /></div><h4>Ingredientes íntegros</h4><p>Carnes y verduras de origen único. Sin rellenos, subproductos ni conservadores artificiales.</p></div>
-            <div className="why-cell"><div className="ico"><Icon name="shield" /></div><h4>Formulado por veterinarios</h4><p>Cada receta aprobada por nutriólogos veterinarios certificados para alimentación diaria.</p></div>
-            <div className="why-cell"><div className="ico"><Icon name="snow" /></div><h4>Cadena fría</h4><p>Congelado al instante y enviado a −18 °C para que llegue tal como lo preparamos.</p></div>
-            <div className="why-cell"><div className="ico"><Icon name="sparkle" /></div><h4>Lifestyle Premium</h4><p>Desde la cocina hasta el cuidado personal, con el detalle que marca la diferencia.</p></div>
-          </div>
-          <CarouselDots targetRef={whyGridRef} count={4} autoplayMs={5000} />
         </div>
       </section>
 
       <section className="section section-tight">
         <div className="container">
-          <div className="banner-inv" style={{ backgroundColor: "rgb(92, 122, 47)" }}>
-            <div>
-              <div className="eyebrow" style={{ color: 'var(--green-soft)' }}>¿No sabes cuánto darle?</div>
-              <h2 style={{ marginTop: 14 }}>Calcula su porción <em>en 1 minuto</em>.</h2>
-              <p>Dinos peso, edad y nivel de actividad. Te decimos cuántas bolsas necesita por quincena, por mes y cuál presentación le queda mejor.</p>
-              <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
-                Abrir Calculadora <span translate="no">BARF</span> <Icon name="arrow" />
+          <div className="calc-band">
+            <div className="calc-band-text">
+              <div className="eyebrow">¿No sabes cuánto darle?</div>
+              <h2 className="h-band">Calcula su porción <em>en 1 minuto.</em></h2>
+              <p>Dinos su peso, edad y nivel de actividad. Te decimos cuántos gramos necesita al día y cuántas bolsas pedir.</p>
+              <button className="btn btn-lg calc-band-btn" onClick={() => setRoute('calculator')}>
+                Abrir calculadora <span translate="no">BARF</span> <Icon name="arrow" />
               </button>
             </div>
-            <div className="banner-mock">
-              <div className="banner-mock-head">▮ Ejemplo · Perro de 15 kg</div>
-              <div className="banner-mock-row"><span>Gramos por día</span><span>450 g</span></div>
-              <div className="banner-mock-row"><span>Producto sugerido</span><span>Original 500g</span></div>
-              <div className="banner-mock-row"><span>Bolsas / quincena</span><span>14</span></div>
-              <div className="banner-mock-row"><span>Bolsas / mes</span><span>27</span></div>
-              <div className="banner-mock-row"><span>Entrega a domicilio</span><span>GRATIS</span></div>
+            <div className="calc-band-fig" aria-label="Ejemplo: un perro de 15 kg come 450 gramos al día">
+              <div className="calc-band-tag">Ejemplo · perro de 15 kg</div>
+              <div className="calc-band-num">450<small>g</small></div>
+              <div className="calc-band-cap">al día</div>
+              <ul className="calc-band-chips">
+                <li><b>14</b> bolsas de 500 g por quincena</li>
+                <li><b>27</b> bolsas al mes</li>
+                <li><b>Gratis</b> a domicilio en ZMG y Vallarta</li>
+              </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container faq-wrap">
+          <div>
+            <div className="eyebrow">Preguntas frecuentes</div>
+            <h2 className="h-section" style={{ marginTop: 12 }}>Lo que todos <em>nos preguntan</em>.</h2>
+            <p className="lead" style={{ marginTop: 16 }}>¿Tienes otra duda? Escríbenos y te contestamos.</p>
+            <a className="btn btn-outline" style={{ marginTop: 20, display: 'inline-flex', alignItems: 'center', gap: 8 }} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="wa" size={16} /> Preguntar por WhatsApp
+            </a>
+          </div>
+          <div className="faq-list">
+            {FAQS.map((f) => (
+              <details className="faq-item" key={f.q}>
+                <summary>{f.q}<span className="faq-plus" aria-hidden="true" /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="pv-band">
+            <div>
+              <div className="eyebrow">También en tienda</div>
+              <h2 className="h-section" style={{ marginTop: 12 }}>Encuéntranos en <em>{LOCATIONS.length} puntos de venta</em>.</h2>
+              <ul className="pv-chips">
+                {LOCATIONS.map((l) => <li key={l.id}>{l.name.replace('Hospital Veterinario ', '').replace(' Nieve de Garrafa', '')}</li>)}
+              </ul>
+            </div>
+            <button className="btn btn-primary btn-lg" onClick={() => setRoute('puntos')}>
+              Ver puntos de venta <Icon name="pin" />
+            </button>
           </div>
         </div>
       </section>
@@ -425,6 +607,8 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           <InstagramFeed />
         </div>
       </section>
+
+      </div>
     </>);
 }
 
