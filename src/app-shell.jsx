@@ -13,6 +13,29 @@ const HOW_STEPS = [
   { title: 'Recíbela congelada', text: 'A domicilio o en un punto de venta. Directo a tu congelador.' },
 ];
 
+// Ingredientes de la BARF Original (los mismos del tríptico y del carrusel "Esto es lo que lleva").
+const INGREDIENTS = [
+  { id: 'pollo', name: 'Pechuga de pollo', note: 'Proteínas' },
+  { id: 'hueso', name: 'Hueso carnoso triturado', note: 'Calcio y fósforo' },
+  { id: 'verduras', name: 'Verduras de temporada', note: 'Fibra y vitaminas' },
+  { id: 'frutas', name: 'Frutas frescas', note: 'Vitaminas' },
+  { id: 'arroz', name: 'Arroz integral', note: 'Energía y fibra' },
+  { id: 'avena', name: 'Avena', note: 'Fibra' },
+  { id: 'aceites', name: 'Aceites naturales', note: 'Grasas' },
+];
+
+function IngredientItem({ g }) {
+  return (
+    <li className="ingr-item">
+      <img src={`assets/home/ing-${g.id}.webp`} alt="" loading="lazy" decoding="async" />
+      <div>
+        <strong>{g.name}</strong>
+        <span>{g.note}</span>
+      </div>
+    </li>
+  );
+}
+
 // Preguntas frecuentes (Inicio). Las respuestas salen de materiales ya aprobados por la marca.
 const FAQS = [
   { q: '¿Qué es la dieta BARF?', a: 'Es alimentación cruda y biológicamente apropiada. La nuestra lleva carne, verduras y suplementos, y llega congelada.' },
@@ -370,6 +393,69 @@ export function HomePage({ setRoute }) {
             <a className="btn btn-ghost btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               Escríbenos por WhatsApp <Icon name="wa" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section ingr-section">
+        <div className="container">
+          <div className="ingr-head">
+            <span className="ingr-tag ingr-tag-a">Sin conservadores</span>
+            <span className="ingr-tag ingr-tag-b">100% natural</span>
+            <h2 className="ingr-word">ingredientes</h2>
+            <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
+          </div>
+          <div className="ingr-grid">
+            <ul className="ingr-col ingr-col-l">
+              {INGREDIENTS.slice(0, 4).map((g) => <IngredientItem key={g.id} g={g} />)}
+            </ul>
+            <div className="ingr-plate">
+              <img src="assets/home/plato.webp" alt="Plato de BARF Original Doggie Gourmet visto desde arriba" loading="lazy" decoding="async" />
+            </div>
+            <ul className="ingr-col ingr-col-r">
+              {INGREDIENTS.slice(4).map((g) => <IngredientItem key={g.id} g={g} />)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="eat-band">
+            <img src="assets/home/comiendo.webp" alt="Akira comiendo su plato de BARF" loading="lazy" decoding="async" />
+            <div className="eat-band-text">
+              <h2>Plato limpio, <em>todos los días.</em></h2>
+              <p>Descongela solo lo que vas a usar, sirve y listo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="paw-band">
+            <div className="paw-band-text">
+              <div className="eyebrow" style={{ color: 'var(--brown)' }}>Paletas congeladas</div>
+              <h2>Y de postre, <em>paleta.</em></h2>
+              <p>De plátano, zanahoria, pollo e hígado. Para los días de calor o para consentirlo porque sí.</p>
+              <button className="btn btn-dark btn-lg" onClick={() => setRoute('products', 'paletas')}>
+                Ver las paletas <Icon name="arrow" />
+              </button>
+            </div>
+            <div className="paw-photo" role="img" aria-label="Akira mordiendo una paleta con forma de huella">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <clipPath id="dg-paw">
+                    <ellipse cx="17" cy="45" rx="10.500" ry="13.500" transform="rotate(-24 17 45)" />
+                    <ellipse cx="37" cy="24" rx="11" ry="15" transform="rotate(-8 37 24)" />
+                    <ellipse cx="63" cy="24" rx="11" ry="15" transform="rotate(8 63 24)" />
+                    <ellipse cx="83" cy="45" rx="10.500" ry="13.500" transform="rotate(24 83 45)" />
+                    <path d="M50 44c13 0 27 11 29 25 2 13-7 22-18 22-5 0-7-2-11-2s-6 2-11 2c-11 0-20-9-18-22 2-14 16-25 29-25z" />
+                  </clipPath>
+                </defs>
+                <image href="assets/home/paleta.webp" x="2" y="-33" width="118" height="177" preserveAspectRatio="none" clipPath="url(#dg-paw)" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
