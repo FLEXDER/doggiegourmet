@@ -386,24 +386,6 @@ export function HomePage({ setRoute }) {
 
       <div className="home-sheet">
 
-      <div className="strip">
-        <div className="strip-inner">
-          {Array.from({ length: 4 }).map((_, k) =>
-          <div className="strip-set" key={k} aria-hidden={k > 0 ? 'true' : undefined}>
-              <span className="strip-item">100% Natural</span>
-              <span className="strip-dot" />
-              <span className="strip-item">Alimento <em translate="no">BARF</em></span>
-              <span className="strip-dot" />
-              <span className="strip-item">Paletas Congeladas</span>
-              <span className="strip-dot" />
-              <span className="strip-item">Perfumes <em>Pet-safe</em></span>
-              <span className="strip-dot" />
-              <span className="strip-item">Hecho en México</span>
-              <span className="strip-dot" />
-            </div>
-          )}
-        </div>
-      </div>
 
       <section className="section ingr-section">
         <div className="container">
@@ -448,31 +430,30 @@ export function HomePage({ setRoute }) {
         </div>
       </section>
 
-      <section className="section section-tight">
+      <section className="section how-section">
         <div className="container">
-          <div className="paw-band">
-            <div className="paw-band-text">
-              <div className="eyebrow" style={{ color: 'var(--brown)' }}>Paletas congeladas</div>
-              <h2>Y de postre, <em>paleta.</em></h2>
-              <p>De plátano, zanahoria, pollo e hígado. Para los días de calor o para consentirlo porque sí.</p>
-              <button className="btn btn-dark btn-lg" onClick={() => setRoute('products', 'paletas')}>
-                Ver las paletas <Icon name="arrow" />
-              </button>
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Cómo funciona</div>
+              <h2 className="h-section" style={{ marginTop: 12 }}>De tu mensaje <em>a su plato</em>.</h2>
             </div>
-            <div className="paw-photo">
-              <svg viewBox="8 -3 89 112" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Akira mordiendo una paleta, vista a través de una huella">
-                <defs>
-                  <clipPath id="dg-paw-win" transform="translate(0 103) rotate(-90)">
-                    <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
-                    <ellipse cx="7" cy="45" rx="10" ry="13" transform="rotate(-24 7 45)" />
-                    <ellipse cx="33.5" cy="23.5" rx="10.5" ry="12.5" transform="rotate(-8 33.5 23.5)" />
-                    <ellipse cx="66.5" cy="23.5" rx="10.5" ry="12.5" transform="rotate(8 66.5 23.5)" />
-                    <ellipse cx="93" cy="45" rx="10" ry="13" transform="rotate(24 93 45)" />
-                  </clipPath>
-                </defs>
-                <image href="assets/home/paleta.webp" x="10.4" y="-24" width="87.5" height="131.3" preserveAspectRatio="none" clipPath="url(#dg-paw-win)" />
-              </svg>
-            </div>
+          </div>
+          <ol className="how-grid">
+            {HOW_STEPS.map((st, i) => (
+              <li className="how-step" key={st.title}>
+                <span className="how-num" aria-hidden="true">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="how-cta">
+            <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
+              Calcula su porción <Icon name="calc" />
+            </button>
+            <a className="btn btn-ghost btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Escríbenos por WhatsApp <Icon name="wa" />
+            </a>
           </div>
         </div>
       </section>
@@ -614,33 +595,6 @@ export function HomePage({ setRoute }) {
         </div>
       </section>
 
-      <section className="section how-section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">Cómo funciona</div>
-              <h2 className="h-section" style={{ marginTop: 12 }}>De tu mensaje <em>a su plato</em>.</h2>
-            </div>
-          </div>
-          <ol className="how-grid">
-            {HOW_STEPS.map((st, i) => (
-              <li className="how-step" key={st.title}>
-                <span className="how-num" aria-hidden="true">{i + 1}</span>
-                <h3>{st.title}</h3>
-                <p>{st.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="how-cta">
-            <button className="btn btn-primary btn-lg" onClick={() => setRoute('calculator')}>
-              Calcula su porción <Icon name="calc" />
-            </button>
-            <a className="btn btn-ghost btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Escríbenos por WhatsApp <Icon name="wa" />
-            </a>
-          </div>
-        </div>
-      </section>
       </div>
     </>);
 }
