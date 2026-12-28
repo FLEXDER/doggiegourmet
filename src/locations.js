@@ -6,6 +6,7 @@ export const LOCATIONS = [
     id: 'kainu-pet',
     name: 'Kainu Pet',
     category: 'Veterinaria',
+    image: 'assets/locations/kainu-pet.webp',
     blurb: 'Aquí encuentras todo el catálogo Doggie Gourmet: BARF congelada, paletas, huellitas y perfumes.',
     inventory: 'Todo el catálogo y perfumes',
     featured: true,
