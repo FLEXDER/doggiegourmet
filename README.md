@@ -27,7 +27,9 @@ También se puede lanzar a mano: Actions → Deploy → **Run workflow**.
 |---|---|
 | Productos, precios, tabla de la calculadora, razas | `src/data.js` |
 | Estilos | `src/styles.css` |
-| Puntos de venta (tarjetas de la página) | `src/page-puntos.jsx` |
+| Puntos de venta (lista: nombre, dirección, qué venden, foto) | `src/locations.js` |
+| Página de Puntos de venta (diseño de las tarjetas) | `src/page-puntos.jsx` |
+| Título y descripción al compartir el enlace, imagen de vista previa | `src/index.html`, `public/og-image.jpg` |
 | Lista de puntos de venta del inventario | `src/inv-helpers.js` |
 | Inicio, menú y pie de página | `src/app-shell.jsx` |
 | Productos y Nosotros | `src/pages-content.jsx` |

@@ -3,6 +3,40 @@ import { CartButton } from './cart-button';
 import { CartDrawer } from './cart-drawer';
 import { CartToast } from './cart-toast';
 import { Icon } from './icon';
+import { LOCATIONS } from './locations';
+import { PRODUCTS } from './data';
+
+// Total de productos del catálogo: sale de data.js para que no se desactualice.
+const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
+
+// Carga el widget de Instagram (Behold) solo cuando su sección está por verse,
+// para que no frene la carga inicial del sitio.
+function InstagramFeed() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const load = () => {
+      if (document.querySelector('script[data-behold]')) return;
+      const sc = document.createElement('script');
+      sc.type = 'module';
+      sc.src = 'https://w.behold.so/widget.js';
+      sc.dataset.behold = '1';
+      document.head.appendChild(sc);
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '600px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="ig-feed-wrap" ref={ref}>
+      <behold-widget feed-id="eAdNh8K4mRWl3EgaXtWn"></behold-widget>
+    </div>
+  );
+}
 
 const NAV_ITEMS = [
 { id: 'home', label: 'Inicio' },
@@ -206,7 +240,7 @@ export function HomePage({ setRoute }) {
           <div>
             <div className="hero-eyebrow-row">
               <div className="dot" />
-              <span>Calcula tu dieta · Disponible en 3 puntos de venta</span>
+              <span>Calcula tu dieta · Disponible en {LOCATIONS.length} puntos de venta</span>
             </div>
             <h1 className="h-display">
               Comida <br /><em>Gourmet y natural</em><br />para tu mascota.
@@ -228,11 +262,11 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
                 <div className="hero-stat-lbl">Ingredientes naturales</div>
               </div>
               <div>
-                <div className="hero-stat-num">15</div>
+                <div className="hero-stat-num">{PRODUCT_COUNT}</div>
                 <div className="hero-stat-lbl">Productos disponibles</div>
               </div>
               <div>
-                <div className="hero-stat-num">3+</div>
+                <div className="hero-stat-num">{LOCATIONS.length}</div>
                 <div className="hero-stat-lbl">Puntos de venta</div>
               </div>
             </div>
@@ -240,7 +274,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 
           <div className="hero-image-stack">
             <div className="hero-image-main">
-              <img src="assets/products/barf-premium-500.webp" alt="Premium BARF 500g" />
+              <img src="assets/products/barf-premium-500.webp" alt="Bolsa de BARF Premium Doggie Gourmet de 500 g" fetchpriority="high" />
             </div>
             <div className="hero-image-tag">
               <div className="hero-image-tag-dot" />
@@ -289,9 +323,9 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           </div>
 
           <div className="cat-grid" ref={catGridRef}>
-            <CategoryCard num="01" title="BARF" count={5} img="assets/products/barf-original-500.webp" onClick={() => setRoute('products', 'barf')} />
-            <CategoryCard num="02" title="Paletas" count={4} img="assets/products/paleta-platano.webp" onClick={() => setRoute('products', 'paletas')} />
-            <CategoryCard num="03" title="Perfumes" count={6} img="assets/products/perfume-woof-girl.webp" onClick={() => setRoute('products', 'perfumes')} />
+            <CategoryCard num="01" title="BARF" count={PRODUCTS.barf.items.length} img="assets/products/barf-original-500.webp" onClick={() => setRoute('products', 'barf')} />
+            <CategoryCard num="02" title="Paletas" count={PRODUCTS.paletas.items.length} img="assets/products/paleta-platano.webp" onClick={() => setRoute('products', 'paletas')} />
+            <CategoryCard num="03" title="Perfumes" count={PRODUCTS.perfumes.items.length} img="assets/products/perfume-woof-girl.webp" onClick={() => setRoute('products', 'perfumes')} />
           </div>
           <CarouselDots targetRef={catGridRef} count={3} autoplayMs={5000} />
         </div>
@@ -371,9 +405,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
           </div>
 
           {/* Widget de Behold (feed de Instagram) */}
-          <div className="ig-feed-wrap">
-            <behold-widget feed-id="eAdNh8K4mRWl3EgaXtWn"></behold-widget>
-          </div>
+          <InstagramFeed />
         </div>
       </section>
     </>);
@@ -382,7 +414,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 function CategoryCard({ num, title, count, img, onClick }) {
   return (
     <div className="cat-card" onClick={onClick}>
-      <img src={img} alt={title} />
+      <img src={img} alt={title} loading="lazy" decoding="async" />
       <div className="cat-card-overlay">
         <div className="cat-card-num">{num} / 03</div>
         <div className="cat-card-bottom">
