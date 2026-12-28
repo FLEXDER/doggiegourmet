@@ -410,8 +410,6 @@ export function HomePage({ setRoute }) {
           <div className="ingr-head">
             <h2 className="ingr-word">ingredientes</h2>
             <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
-            <img className="ingr-sticker ingr-sticker-a" src="assets/home/sello-natural.webp" alt="100% natural" loading="lazy" decoding="async" />
-            <img className="ingr-sticker ingr-sticker-b" src="assets/home/sello-conservadores.webp" alt="Sin conservadores" loading="lazy" decoding="async" />
           </div>
           <div className="ingr-grid" ref={ingrRef}>
             {ingrLines.box ? (
