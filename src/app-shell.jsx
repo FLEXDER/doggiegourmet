@@ -462,17 +462,17 @@ export function HomePage({ setRoute }) {
               </button>
             </div>
             <div className="paw-photo">
-              <svg viewBox="0 0 760 520" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Akira mordiendo una paleta, vista a través de una huella">
+              <svg viewBox="8 -3 89 112" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Akira mordiendo una paleta, vista a través de una huella">
                 <defs>
-                  <clipPath id="dg-paw-win" transform="translate(0 660) rotate(-90) scale(8)">
+                  <clipPath id="dg-paw-win" transform="translate(0 103) rotate(-90)">
                     <path d="M50 42c15 0 31 12 33 28 2 14-8 24-20 24-6 0-8-2-13-2s-7 2-13 2c-12 0-22-10-20-24 2-16 18-28 33-28z" />
-                    <ellipse cx="15" cy="44" rx="11.5" ry="14.5" transform="rotate(-24 15 44)" />
-                    <ellipse cx="36" cy="22" rx="12" ry="16" transform="rotate(-8 36 22)" />
-                    <ellipse cx="64" cy="22" rx="12" ry="16" transform="rotate(8 64 22)" />
-                    <ellipse cx="85" cy="44" rx="11.5" ry="14.5" transform="rotate(24 85 44)" />
+                    <ellipse cx="7" cy="45" rx="10" ry="13" transform="rotate(-24 7 45)" />
+                    <ellipse cx="33.5" cy="23.5" rx="10.5" ry="12.5" transform="rotate(-8 33.5 23.5)" />
+                    <ellipse cx="66.5" cy="23.5" rx="10.5" ry="12.5" transform="rotate(8 66.5 23.5)" />
+                    <ellipse cx="93" cy="45" rx="10" ry="13" transform="rotate(24 93 45)" />
                   </clipPath>
                 </defs>
-                <image href="assets/home/paleta.webp" x="83" y="-356" width="700" height="1050" preserveAspectRatio="none" clipPath="url(#dg-paw-win)" />
+                <image href="assets/home/paleta.webp" x="10.4" y="-24" width="87.5" height="131.3" preserveAspectRatio="none" clipPath="url(#dg-paw-win)" />
               </svg>
             </div>
           </div>
