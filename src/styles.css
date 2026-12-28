@@ -2902,7 +2902,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 
 @media (max-width: 900px) {
   .ingr-seal { left: -6px; top: -46px; width: 74px; }
-  .ingr-burst { right: -2px; top: -50px; width: 70px; }
+  .ingr-burst { right: 10px; top: -50px; width: 70px; }
   .ingr-burst span { font-size: 6.5px; } .ingr-burst b { font-size: 32px; }
   .ingr-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 36px; align-items: start; }
   .ingr-plate { grid-column: 1 / -1; width: min(74vw, 310px); margin: 0 auto 22px; order: -1; }
