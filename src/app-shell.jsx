@@ -490,7 +490,7 @@ export function HomePage({ setRoute }) {
           <div className="why-grid" ref={whyGridRef}>
             <div className="why-cell"><div className="ico"><Icon name="leaf" /></div><h4>Ingredientes íntegros</h4><p>Carnes y verduras de origen único. Sin rellenos, subproductos ni conservadores artificiales.</p></div>
             <div className="why-cell"><div className="ico"><Icon name="shield" /></div><h4>Formulado por veterinarios</h4><p>Cada receta aprobada por nutriólogos veterinarios certificados para alimentación diaria.</p></div>
-            <div className="why-cell"><div className="ico"><Icon name="snow" /></div><h4>Cadena fría</h4><p>Congelado al instante y enviado a −18 °C para que llegue tal como lo preparamos.</p></div>
+            <div className="why-cell"><div className="ico"><Icon name="snow" /></div><h4>Cadena fría</h4><p>Congelado al instante y entregado en nuestras hieleras especializadas, para que llegue tal como lo preparamos.</p></div>
             <div className="why-cell"><div className="ico"><Icon name="pin" /></div><h4>Hasta tu puerta</h4><p>Entregamos a domicilio en Guadalajara y Puerto Vallarta. Tu pedido llega congelado y listo para guardar.</p></div>
           </div>
           <CarouselDots targetRef={whyGridRef} count={4} autoplayMs={5000} />
@@ -514,7 +514,7 @@ export function HomePage({ setRoute }) {
               <div className="banner-mock-row"><span>Producto sugerido</span><span>Original 500g</span></div>
               <div className="banner-mock-row"><span>Bolsas / quincena</span><span>14</span></div>
               <div className="banner-mock-row"><span>Bolsas / mes</span><span>27</span></div>
-              <div className="banner-mock-row"><span>Entrega a domicilio</span><span>GRATIS</span></div>
+              <div className="banner-mock-row"><span>Entrega a domicilio en ZMG</span><span>GRATIS</span></div>
             </div>
           </div>
         </div>

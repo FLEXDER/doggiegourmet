@@ -2893,7 +2893,11 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .ingr-plate { grid-column: 1 / -1; width: min(74vw, 310px); margin: 0 auto 22px; order: -1; }
   .ingr-lines { display: none; }
   .ingr-col { display: contents; }
-  .ingr-col-r .ingr-item:last-child { grid-column: 1 / -1; justify-content: center; }
+  .ingr-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
+  .ingr-col .ingr-item { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .ingr-col-l .ingr-item:first-child { border-top: 1px solid var(--line); }
+  .ingr-txt { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .ingr-item span { margin-top: 0; text-align: right; white-space: nowrap; }
   .ingr-col-l .ingr-item { justify-content: flex-start; text-align: left; }
   .ingr-col-l .ingr-txt { order: 2; } .ingr-col-l .ingr-pic { order: 1; }
   .ingr-col .ingr-item { margin: 0 !important; gap: 12px; }
