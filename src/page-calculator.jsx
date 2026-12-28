@@ -891,7 +891,7 @@ function ResultScreen({ calc, periodo, periodoData, peso, raza, edad, actividad,
       doc.setTextColor(...C.brown);
       doc.setFontSize(9);
       doc.setFont('helvetica', 'normal');
-      doc.text('Domicilio gratis en la ZMG, cadena fría a -18 °C, en 24-48 horas.', M + 7, y + 15);
+      doc.text('Domicilio gratis en ZMG y Vallarta, en hieleras especializadas, en 24-48 horas.', M + 7, y + 15);
 
       y += delivH + 8;
 
@@ -1028,7 +1028,7 @@ function ResultScreen({ calc, periodo, periodoData, peso, raza, edad, actividad,
         <div className="calc2-delivery-icon"><Icon name="snow" size={22}/></div>
         <div>
           <div className="calc2-delivery-title">Nosotros nos encargamos de la entrega.</div>
-          <div className="calc2-delivery-sub">Domicilio gratis en la ZMG, cadena fría a −18 °C, en 24–48 horas.</div>
+          <div className="calc2-delivery-sub">Domicilio gratis en ZMG, Puerto Vallarta y Nuevo Vallarta, en hieleras especializadas, en 24–48 horas.</div>
         </div>
       </div>
 

@@ -2969,3 +2969,44 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   }
   .wa-fab:hover { background: linear-gradient(180deg, rgba(110, 146, 56, .9), rgba(78, 105, 39, .9)); }
 }
+
+/* ===== Inicio 2027: mitad de abajo (líneas, por qué, calculadora) ===== */
+.h-band { margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.035em; color: var(--brown); }
+.h-band em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--green); letter-spacing: -0.01em; }
+.home-sheet .cat-card { border-radius: var(--r-xl); }
+
+.why2 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
+.why2-head { position: sticky; top: 110px; }
+.why2-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.why2-list li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 26px 0; border-bottom: 1px solid var(--line-strong); }
+.why2-num { font-family: var(--font-serif); font-style: italic; font-size: 34px; line-height: 1; color: var(--green); }
+.why2-list h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--brown); }
+.why2-list p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--brown-soft); max-width: 520px; }
+
+.calc-band { position: relative; overflow: hidden; background: #5C7A2F; color: #fff; border-radius: var(--r-xl); padding: 64px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.calc-band::before { content: ''; position: absolute; right: -140px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(243,231,184,.22), rgba(243,231,184,0) 62%); pointer-events: none; }
+.calc-band .eyebrow { color: #F3E7B8; }
+.calc-band .h-band { color: #fff; }
+.calc-band .h-band em { color: #F3E7B8; }
+.calc-band-text p { margin: 16px 0 26px; font-size: 18px; line-height: 1.45; color: rgba(255,255,255,.86); max-width: 440px; }
+.calc-band-btn { background: #F9F3EB; color: var(--brown); display: inline-flex; align-items: center; gap: 8px; }
+.calc-band-btn:hover { background: #fff; transform: translateY(-1px); }
+.calc-band-fig { position: relative; text-align: center; }
+.calc-band-tag { display: inline-block; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #F3E7B8; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+.calc-band-num { margin-top: 10px; font-family: var(--font-display); font-weight: 800; font-size: clamp(110px, 15vw, 210px); line-height: .86; letter-spacing: -0.065em; color: #F9F3EB; }
+.calc-band-num small { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: .42em; letter-spacing: 0; color: #F3E7B8; margin-left: .08em; }
+.calc-band-cap { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: clamp(22px, 2.4vw, 30px); color: #F3E7B8; }
+.calc-band-chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.calc-band-chips li { padding: 9px 14px; border-radius: 999px; font-size: 14px; color: rgba(255,255,255,.92); background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.26); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.calc-band-chips b { font-weight: 700; color: #fff; }
+@media (max-width: 900px) {
+  .why2 { grid-template-columns: 1fr; gap: 24px; }
+  .why2-head { position: static; }
+  .why2-list li { grid-template-columns: 48px 1fr; padding: 20px 0; }
+  .why2-num { font-size: 28px; }
+  .why2-list h3 { font-size: 19px; }
+  .why2-list p { font-size: 15px; }
+  .calc-band { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
+  .calc-band-btn { width: 100%; justify-content: center; }
+  .calc-band-chips li { font-size: 13px; }
+}
