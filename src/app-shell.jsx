@@ -178,10 +178,10 @@ export function Footer({ setRoute }) {
             <h5>Conecta</h5>
             <button className="footer-link" onClick={() => setRoute('about')}>Nosotros</button>
             <button className="footer-link" onClick={() => setRoute('contact')}>Contacto</button>
-            <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Icon name="instagram" size={14} /> Instagram
             </a>
-            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="footer-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Icon name="wa" size={14} /> WhatsApp 33 1844 0265
             </a>
             <a className="footer-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -510,7 +510,7 @@ export function HomePage({ setRoute }) {
             <div className="why-cell"><div className="ico"><Icon name="leaf" /></div><h4>Ingredientes íntegros</h4><p>Carnes y verduras de origen único. Sin rellenos, subproductos ni conservadores artificiales.</p></div>
             <div className="why-cell"><div className="ico"><Icon name="shield" /></div><h4>Formulado por veterinarios</h4><p>Cada receta aprobada por nutriólogos veterinarios certificados para alimentación diaria.</p></div>
             <div className="why-cell"><div className="ico"><Icon name="snow" /></div><h4>Cadena fría</h4><p>Congelado al instante y enviado a −18 °C para que llegue tal como lo preparamos.</p></div>
-            <div className="why-cell"><div className="ico"><Icon name="sparkle" /></div><h4>Lifestyle Premium</h4><p>Desde la cocina hasta el cuidado personal, con el detalle que marca la diferencia.</p></div>
+            <div className="why-cell"><div className="ico"><Icon name="pin" /></div><h4>Hasta tu puerta</h4><p>Entregamos a domicilio en Guadalajara y Puerto Vallarta. Tu pedido llega congelado y listo para guardar.</p></div>
           </div>
           <CarouselDots targetRef={whyGridRef} count={4} autoplayMs={5000} />
         </div>
