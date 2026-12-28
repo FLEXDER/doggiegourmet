@@ -511,7 +511,7 @@ img { display: block; max-width: 100%; }
 .about-img-block img { width: 60%; height: auto; }
 .about-img-block.about-img-photo {
   background-color: transparent !important;
-  background-image: url('/assets/about/transicion-barf.jpg') !important;
+  background-image: url('/assets/home/comiendo.webp') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -3033,3 +3033,14 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .nav--over .nav-links .nav-link:not(.nav-link-cta):hover { background: transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-bubble { transition: opacity .2s ease; } }
+
+/* Catálogo en celular: dos columnas para acortar la página */
+@media (max-width: 640px) {
+  .product-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .product-grid .product-body { padding: 12px !important; }
+  .product-grid .product-name { font-size: 15px !important; }
+  .product-grid .product-desc { font-size: 12.5px !important; line-height: 1.4 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-grid .product-foot { flex-wrap: wrap; gap: 6px; }
+  .product-add { padding: 10px 8px !important; font-size: 13px !important; white-space: nowrap; }
+  .product-add-long { display: none; }
+}

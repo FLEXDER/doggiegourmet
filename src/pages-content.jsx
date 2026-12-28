@@ -91,21 +91,19 @@ export function ProductsPage({ setRoute }) {
 
       <section className="section">
         <div className="container">
-          <div className="banner-inv" style={{ backgroundColor: "rgb(92, 122, 47)" }}>
-            <div>
-              <div className="eyebrow" style={{ color: 'var(--green-soft)' }}>¿Ya eres punto de venta?</div>
-              <h2 style={{ marginTop: 14 }}>Olvídate del correo — <em>reporta tu inventario</em>.</h2>
-              <p>Usa la herramienta de inventario para decirnos qué te queda en anaquel. Resurtidos más rápidos, menos llamadas.</p>
-              <button className="btn btn-primary btn-lg" onClick={() => setRoute('inventory')}>
-                Abrir herramienta <Icon name="arrow" />
+          <div className="calc-band">
+            <div className="calc-band-text">
+              <div className="eyebrow">¿No sabes cuánto pedir?</div>
+              <h2 className="h-band">Calcula su porción <em>en 1 minuto.</em></h2>
+              <p>Dinos su peso, edad y nivel de actividad. Te decimos cuántos gramos necesita al día y cuántas bolsas pedir.</p>
+              <button className="btn btn-lg calc-band-btn" onClick={() => setRoute('calculator')}>
+                Abrir calculadora <span translate="no">BARF</span> <Icon name="arrow" />
               </button>
             </div>
-            <div className="banner-mock">
-              <div className="banner-mock-head">▮ Reporte · ejemplo</div>
-              <div className="banner-mock-row"><span><span translate="no">BARF</span> · Original 500g</span><span>12</span></div>
-              <div className="banner-mock-row"><span><span translate="no">BARF</span> · Premium 500g</span><span>8</span></div>
-              <div className="banner-mock-row"><span>Paleta · Plátano</span><span>20</span></div>
-              <div className="banner-mock-row"><span>Perfume · Pawer Bomb</span><span>5</span></div>
+            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 383 gramos al día">
+              <div className="calc-band-tag">Ejemplo · perro adulto de 15 kg</div>
+              <div className="calc-band-num">383<small>g</small></div>
+              <div className="calc-band-cap">al día</div>
             </div>
           </div>
         </div>
@@ -168,7 +166,7 @@ function ProductCard({ p, category }) {
           }
         </div>
         {cartQty === 0 ?
-          <button
+          <button className="product-add"
             onClick={handleAdd}
             style={{
               marginTop: 14,
@@ -191,7 +189,7 @@ function ProductCard({ p, category }) {
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--green-dark)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--green)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-            <Icon name="cart" size={14} /> Agregar al carrito
+            <Icon name="cart" size={14} /> Agregar<span className="product-add-long"> al carrito</span>
           </button> :
 
           <div style={{
@@ -294,15 +292,15 @@ export function AboutPage({ setRoute }) {
 
             </p>
             <p className="lead" style={{ marginTop: 14 }}>
-              Vendemos exclusivamente a través de veterinarias y pet shops porque queremos que la comida sea recomendada, no solo comprada.
+              La llevamos a domicilio y también la encuentras en veterinarias y puntos de venta seleccionados, porque queremos que la comida sea recomendada, no solo comprada.
             </p>
           </div>
           <div
             className="about-img-block about-img-photo"
             role="img"
-            aria-label="Carne fresca preparada para alimentación cruda natural"
+            aria-label="Akira comiendo su plato de BARF Doggie Gourmet"
             style={{
-              backgroundImage: "url('assets/about/transicion-barf.jpg')",
+              backgroundImage: "url('assets/home/comiendo.webp')",
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
@@ -367,7 +365,7 @@ export function AboutPage({ setRoute }) {
             <div className="process-step">
               <div className="step">PASO · 04</div>
               <h5>Congelado y envío</h5>
-              <p>Congelado al instante, enviado en cadena fría a veterinarias y pet shops del país.</p>
+              <p>Congelado al instante y entregado en hieleras especializadas, en tu casa o en nuestros puntos de venta.</p>
             </div>
           </div>
         </div>
