@@ -535,13 +535,13 @@ export function HomePage({ setRoute }) {
                 Abrir calculadora <span translate="no">BARF</span> <Icon name="arrow" />
               </button>
             </div>
-            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 383 gramos al día">
+            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 450 gramos al día">
               <div className="calc-band-tag">Ejemplo · perro adulto de 15 kg</div>
-              <div className="calc-band-num">383<small>g</small></div>
+              <div className="calc-band-num">450<small>g</small></div>
               <div className="calc-band-cap">al día</div>
               <ul className="calc-band-chips">
-                <li><b>12</b> bolsas de 500 g por quincena</li>
-                <li><b>23</b> bolsas al mes</li>
+                <li><b>14</b> bolsas de 500 g por quincena</li>
+                <li><b>27</b> bolsas al mes</li>
                 <li><b>Gratis</b> a ZMG, Puerto Vallarta y Nuevo Vallarta</li>
               </ul>
             </div>
@@ -572,15 +572,20 @@ export function HomePage({ setRoute }) {
 
       <section className="section section-tight">
         <div className="container">
-          <div className="pv-band">
+          <div className="pv-band pv-band--glass">
+            <div className="pv-band-bg" aria-hidden="true">
+              {['kainu-pet', 'mona-ramona', 'venelatto', 'wuftown'].map((id) => (
+                <img key={id} src={`assets/locations/${id}.webp`} alt="" loading="lazy" decoding="async" />
+              ))}
+            </div>
             <div>
               <div className="eyebrow">También en tienda</div>
-              <h2 className="h-section" style={{ marginTop: 12 }}>Encuéntranos en <em>{LOCATIONS.length} puntos de venta</em>.</h2>
+              <h2 className="h-band">Encuéntranos en <em>{LOCATIONS.length} puntos de venta.</em></h2>
               <ul className="pv-chips">
                 {LOCATIONS.map((l) => <li key={l.id}>{l.name.replace('Hospital Veterinario ', '').replace(' Nieve de Garrafa', '')}</li>)}
               </ul>
             </div>
-            <button className="btn btn-primary btn-lg" onClick={() => setRoute('puntos')}>
+            <button className="btn btn-lg pv-band-btn" onClick={() => setRoute('puntos')}>
               Ver puntos de venta <Icon name="pin" />
             </button>
           </div>

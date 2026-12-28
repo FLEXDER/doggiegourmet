@@ -1,5 +1,5 @@
 import { useState as uSC, useMemo as uMC, useEffect as uEC, useRef as uRC } from 'react';
-import { BREEDS, FEEDING_TABLE, ACTIVITY_MULT } from './data';
+import { BREEDS, CAT_BREEDS, FEEDING_TABLE, ACTIVITY_MULT } from './data';
 import { Icon } from './icon';
 
 /* ============================================================
@@ -18,8 +18,12 @@ const DEFAULT_WEIGHT = { perro: 15, gato: 5 };
 
 function interpolateRow(peso, edadKey) {
   const t = FEEDING_TABLE;
-  if (peso <= t[0].peso) return t[0][edadKey];
-  if (peso >= t[t.length - 1].peso) return t[t.length - 1][edadKey];
+  // Fuera de la tabla del veterinario (menos de 5 kg o más de 40 kg) se sigue en
+  // proporción al peso con el renglón más cercano, para no dar de más a los chicos
+  // ni de menos a los gigantes.
+  const last = t[t.length - 1];
+  if (peso <= t[0].peso) return t[0][edadKey] * (peso / t[0].peso);
+  if (peso >= last.peso) return last[edadKey] * (peso / last.peso);
   for (let i = 0; i < t.length - 1; i++) {
     if (peso >= t[i].peso && peso <= t[i+1].peso) {
       const ratio = (peso - t[i].peso) / (t[i+1].peso - t[i].peso);
@@ -150,6 +154,8 @@ export function CalculatorPage({ setRoute }) {
   // Cambio de especie: ajusta el peso si quedó fuera del rango nuevo
   const setEspecie = (nueva) => {
     setEspecieRaw(nueva);
+    setRaza(nueva === 'gato' ? CAT_BREEDS[0] : BREEDS[0]);
+    setRazaSearch('');
     const newLimits = WEIGHT_LIMITS[nueva];
     if (peso < newLimits.min || peso > newLimits.max_slider) {
       setPesoRaw(DEFAULT_WEIGHT[nueva]);
@@ -162,13 +168,15 @@ export function CalculatorPage({ setRoute }) {
 
   // Filtered breeds for search
   const filteredBreeds = uMC(() => {
-    if (!razaSearch.trim()) return BREEDS;
-    const q = razaSearch.toLowerCase();
-    return BREEDS.filter(b => b.toLowerCase().includes(q));
-  }, [razaSearch]);
+    const list = especie === 'gato' ? CAT_BREEDS : BREEDS;
+    if (!razaSearch.trim()) return list;
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const q = norm(razaSearch);
+    return list.filter(b => norm(b).includes(q));
+  }, [razaSearch, especie]);
 
   const calc = uMC(() => {
-    const PORTION_ADJUST = 0.85; // Ajuste global de porción (-15%). Baja a 0.80 para -20%, sube a 0.90 para -10%
+    const PORTION_ADJUST = 1; // Sin ajuste: la porción sale directo de la tabla del veterinario.
     const baseBolsasMes = interpolateRow(Number(peso) || 0, edad);
     const mult = ACTIVITY_MULT[actividad];
     const product = suggestProduct(Number(peso) || 0, especie);
@@ -360,7 +368,7 @@ Quiero entrega a domicilio.`;
                   </button>
                 ))}
                 {filteredBreeds.length === 0 && (
-                  <div className="calc2-breed-empty">No encontramos esa raza. Selecciona "Mestizo / Sin raza".</div>
+                  <div className="calc2-breed-empty">No encontramos esa raza. Borra la búsqueda y elige la primera opción de la lista.</div>
                 )}
               </div>
               <StepFooter step={step} onPrev={prev} onNext={next}/>
