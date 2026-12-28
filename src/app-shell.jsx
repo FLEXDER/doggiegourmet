@@ -291,7 +291,7 @@ alimentación natural y balanceada. Nuestro objetivo es mejorar la calidad de 
 
           <div className="hero-image-stack">
             <div className="hero-image-main">
-              <img src="assets/products/barf-premium-500.webp" alt="Bolsa de BARF Premium Doggie Gourmet de 500 g" fetchpriority="high" />
+              <img src="assets/hero/hero-akira.webp" alt="Akira, un shiba inu, frente a su plato de BARF Doggie Gourmet" fetchpriority="high" />
             </div>
             <div className="hero-image-tag">
               <div className="hero-image-tag-dot" />
