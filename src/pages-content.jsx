@@ -100,9 +100,9 @@ export function ProductsPage({ setRoute }) {
                 Abrir calculadora <span translate="no">BARF</span> <Icon name="arrow" />
               </button>
             </div>
-            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 383 gramos al día">
+            <div className="calc-band-fig" aria-label="Ejemplo: un perro adulto de 15 kg come 450 gramos al día">
               <div className="calc-band-tag">Ejemplo · perro adulto de 15 kg</div>
-              <div className="calc-band-num">383<small>g</small></div>
+              <div className="calc-band-num">450<small>g</small></div>
               <div className="calc-band-cap">al día</div>
             </div>
           </div>
