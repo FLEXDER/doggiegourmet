@@ -1,4 +1,5 @@
-import { Suspense, lazy, useState as uS, useEffect as uE } from 'react';
+import { Suspense, lazy, useState as uS, useEffect as uE, useRef as uR } from 'react';
+import { initTracking, trackPageView } from './track';
 import { Footer, HomePage, Nav, WhatsAppFab } from './app-shell';
 
 // Cada página se descarga hasta que se visita: quien entra al Inicio ya no
@@ -40,9 +41,15 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // La primera vista la cuenta el píxel desde index.html; aquí van los cambios de página.
+  const firstView = uR(true);
   uE(() => {
     document.title = TITLES[route] || TITLES.home;
+    if (firstView.current) { firstView.current = false; return; }
+    trackPageView();
   }, [route]);
+
+  uE(() => { initTracking(); }, []);
 
   let Page;
   if (route === 'products') Page = <ProductsPage setRoute={setRoute}/>;

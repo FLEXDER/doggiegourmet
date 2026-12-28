@@ -15,6 +15,7 @@
    ============================================================ */
 
 import { useState as useSDrawer, useEffect as useEDrawer } from 'react';
+import { track } from './track';
 import { CART_MIN_TOTAL, CART_WHATSAPP, buildOrderText, openWholesaleWhatsapp, submitOrderToBackend } from './cart-helpers';
 import { Icon } from './icon';
 import { cartStore } from './cart-store';
@@ -50,6 +51,7 @@ export function CartDrawer({ open, onClose }) {
     // 2) Abrir WhatsApp con el pedido pre-armado
     const text = encodeURIComponent(buildOrderText(items, total));
     window.open(`https://wa.me/${CART_WHATSAPP}?text=${text}`, '_blank');
+    track('Lead', { content_name: 'Carrito', value: total, currency: 'MXN' });
 
     setSending(false);
   };
