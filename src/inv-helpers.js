@@ -22,7 +22,7 @@ export const INV_PRODUCT_CATEGORIES = {
     products: [
       'BARF Original 500g',
       'BARF Original Perros Chicos 250g',
-      'BARF Gatos 250g',
+      // 'BARF Gatos 250g', // en pausa: quitar las dos diagonales del inicio para volver a mostrarlo
       'BARF Premium 500g',
       'BARF Original con Betabel 500g'
     ]
