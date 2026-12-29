@@ -2788,7 +2788,8 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .hx {
   --p: 0;
   position: sticky; top: 0; z-index: 0;
-  height: 100vh; height: 100svh; min-height: clamp(640px, 66vw, 820px);
+  /* Nunca más alta que la pantalla: si lo fuera, los botones quedarían fuera de vista. */
+  height: 100vh; height: 100svh; min-height: 520px;
   overflow: hidden; color: #fff; background: #2a2318;
 }
 .hx-bg { position: absolute; inset: 0; display: block; }
@@ -2815,7 +2816,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .hx-title {
   margin-top: 14px; max-width: 800px;
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(40px, 5.8vw, 78px); line-height: .98; letter-spacing: -0.04em; color: #fff;
+  font-size: clamp(34px, min(5.8vw, 10.5vh), 78px); line-height: .98; letter-spacing: -0.04em; color: #fff;
 }
 .hx-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #F3E7B8; font-size: 1.07em; }
 .hx-lead { max-width: 460px; font-size: 18px; line-height: 1.45; color: #F4EEDF; }
@@ -3120,3 +3121,15 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 
 .eat-band-btn { margin-top: 22px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 900px) { .eat-band-btn { align-self: stretch; justify-content: center; } }
+
+/* Portada en pantallas bajas (laptops, zoom del navegador): todo más compacto para que los botones siempre se vean */
+@media (max-height: 780px) and (min-width: 821px) {
+  .hx-inner { padding-top: 96px; padding-bottom: 64px; }
+  .hx-lead { font-size: 16px; max-width: 420px; }
+  .hx-cta { margin-top: 16px; }
+}
+@media (max-height: 620px) and (min-width: 821px) {
+  .hx-inner { padding-top: 84px; padding-bottom: 58px; }
+  .hx-lead { font-size: 15px; }
+  .hx-cta .btn { padding-top: 12px; padding-bottom: 12px; }
+}
