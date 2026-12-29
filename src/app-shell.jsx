@@ -4,7 +4,7 @@ import { CartDrawer } from './cart-drawer';
 import { CartToast } from './cart-toast';
 import { Icon } from './icon';
 import { LOCATIONS } from './locations';
-import { PRODUCTS } from './data';
+import { PRODUCTS, CATS_ENABLED } from './data';
 
 // Pasos de "Cómo funciona" (Inicio).
 const HOW_STEPS = [
@@ -53,8 +53,8 @@ const FAQS = [
   { q: '¿Y si es cachorro?', a: 'Primero platícalo con tu veterinario: está creciendo y sus necesidades son distintas. Con su visto bueno, te ayudamos a calcular la porción.' },
   { q: '¿A dónde entregan?', a: 'En la zona metropolitana de Guadalajara, Puerto Vallarta y Nuevo Vallarta, con entrega gratis. Mándanos tu colonia y te confirmamos.' },
   { q: '¿Hay pedido mínimo?', a: 'Sí. En pedidos por la página el mínimo es de $500 MXN.' },
-  { q: '¿Tienen alimento para gatos?', a: 'Sí: BARF Gatos, en presentación de 250 g.' },
-];
+  { q: '¿Tienen alimento para gatos?', a: 'Sí: BARF Gatos, en presentación de 250 g.', cats: true },
+].filter((f) => !f.cats || CATS_ENABLED);
 
 // Total de productos del catálogo: sale de data.js para que no se desactualice.
 const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
@@ -183,7 +183,7 @@ export function Footer({ setRoute }) {
         <div className="footer-grid">
           <div className="footer-brand">
             <img src="assets/brand/logo.png" alt="Doggie Gourmet" />
-            <p>Alimento crudo premium, paletas congeladas y perfumes para mascotas — formulado por nutriólogos veterinarios para perros y gatos que merecen lo mejor.</p>
+            <p>Alimento crudo premium, paletas congeladas y perfumes para mascotas — formulado por nutriólogos veterinarios para perros que merecen lo mejor.</p>
           </div>
           <div>
             <h5>Tienda</h5>

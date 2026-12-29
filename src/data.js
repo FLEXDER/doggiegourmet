@@ -1,4 +1,8 @@
 // Catálogo de productos
+// El alimento para gatos está en pausa. Para volver a mostrarlo en todo el sitio
+// (catálogo, calculadora, preguntas frecuentes e inventario) cambia esto a true.
+export const CATS_ENABLED = false;
+
 export const PRODUCTS = {
   barf: {
     id: 'barf',
@@ -8,7 +12,7 @@ export const PRODUCTS = {
     items: [
       { id: 'barf-original-500', price: 50, name: 'Original', tag: 'Pollo', size: '500 g', sku: 'DG-OR-500', img: 'assets/products/barf-original-500.webp', desc: 'Mezcla BARF a base de pollo con verduras y suplementos. Nuestra fórmula favorita para perros adultos.' },
       { id: 'barf-original-250', price: 25, name: 'Original Perros Chicos', tag: 'Razas pequeñas', size: '250 g', sku: 'DG-OS-250', img: 'assets/products/barf-original-perros-chicos-250.webp', desc: 'Porciones reducidas para razas pequeñas, cachorros y perros toy. La misma fórmula confiable.' },
-      { id: 'barf-cats-250', price: 25, name: 'Gatos', tag: 'Felinos', size: '250 g', sku: 'DG-CA-250', img: 'assets/products/barf-gatos-250.webp', desc: 'Balanceado especialmente para nutrición felina, con taurina y carnes altas en proteína.' },
+      { id: 'barf-cats-250', hidden: true, price: 25, name: 'Gatos', tag: 'Felinos', size: '250 g', sku: 'DG-CA-250', img: 'assets/products/barf-gatos-250.webp', desc: 'Balanceado especialmente para nutrición felina, con taurina y carnes altas en proteína.' },
       { id: 'barf-premium-500', price: 60, name: 'Premium', tag: '70% Pollo / 30% Carne', size: '500 g', sku: 'DG-PR-500', img: 'assets/products/barf-premium-500.webp', desc: 'Nuestra mezcla más completa con pollo y carne de res, ideal para perros activos y de alta energía.' },
       { id: 'barf-betabel-500', price: 50, name: 'Original con Betabel', tag: 'Con betabel', size: '500 g', sku: 'DG-BT-500', img: 'assets/products/betabel-500.webp', desc: 'La receta original enriquecida con betabel para más antioxidantes y un pelaje saludable.' },
     ],
@@ -52,6 +56,11 @@ export const PRODUCTS = {
     ],
   },
 };
+
+// Los productos marcados con hidden no se muestran ni se cuentan mientras estén en pausa.
+for (const key of Object.keys(PRODUCTS)) {
+  PRODUCTS[key].items = PRODUCTS[key].items.filter((item) => !item.hidden || CATS_ENABLED);
+}
 
 export const CATEGORY_ORDER = ['barf', 'paletas', 'snacks', 'perfumes'];
 
