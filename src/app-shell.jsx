@@ -332,6 +332,7 @@ function CarouselDots({ targetRef, count, autoplayMs = 0 }) {
 
 export function HomePage({ setRoute }) {
   const catGridRef = useRef(null);
+  const revRef = useRef(null);
 
   // Ingredientes: líneas finas que unen cada ingrediente con el borde del plato.
   // Se calculan con las posiciones reales para que queden bien a cualquier ancho.
@@ -529,7 +530,7 @@ export function HomePage({ setRoute }) {
                 <span><Stars /><small>Ver todas en Google</small></span>
               </a>
             </div>
-            <ul className="rev-grid">
+            <ul className="rev-grid" ref={revRef}>
               {REVIEWS.map((r, k) => (
                 <li className={k === 0 ? 'rev-card rev-card--lead' : 'rev-card'} key={r.n}>
                   <Stars />
@@ -538,6 +539,7 @@ export function HomePage({ setRoute }) {
                 </li>
               ))}
             </ul>
+            <CarouselDots targetRef={revRef} count={REVIEWS.length} autoplayMs={6000} />
           </div>
         </div>
       </section>
