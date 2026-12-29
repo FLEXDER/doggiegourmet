@@ -10,7 +10,7 @@ import { PRODUCTS, CATS_ENABLED } from './data';
 const HOW_STEPS = [
   { title: 'Calcula su porción', text: 'Dinos su peso, edad y actividad. En un minuto sabes cuántos gramos necesita al día.' },
   { title: 'Escríbenos por WhatsApp', text: 'Te confirmamos cantidad, total y día de entrega.' },
-  { title: 'Recíbela congelada', text: 'A domicilio o en un punto de venta. Directo a tu congelador.' },
+  { title: 'Recíbela congelada', text: 'Gratis a domicilio en ZMG, Puerto Vallarta y Nuevo Vallarta, en nuestras hieleras especializadas. O pasa por ella a un punto de venta.' },
 ];
 
 // Ingredientes de la BARF Original (los mismos del tríptico y del carrusel "Esto es lo que lleva").
@@ -37,12 +37,22 @@ function IngredientItem({ g }) {
 }
 
 // Por qué Doggie Gourmet (Inicio).
-const WHY_POINTS = [
-  { t: 'Ingredientes íntegros', d: 'Carnes y verduras de origen único. Sin rellenos, subproductos ni conservadores artificiales.' },
-  { t: 'Formulado por veterinarios', d: 'Cada receta está aprobada por nutriólogos veterinarios certificados para alimentación diaria.' },
-  { t: 'Cadena fría', d: 'Congelado al instante y entregado en nuestras hieleras especializadas, para que llegue tal como lo preparamos.' },
-  { t: 'Hasta tu puerta, gratis', d: 'Entrega a domicilio sin costo en la zona metropolitana de Guadalajara, Puerto Vallarta y Nuevo Vallarta.' },
+// Reseñas reales del perfil de Google de Doggie Gourmet: fragmentos textuales (solo se ajustó mayúscula inicial y punto final).
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/?q=place_id:ChIJVYDGcXKtKIQRRSnth2AWwr8';
+const REVIEWS = [
+  { n: 'Juan B.', q: 'Con Doggie Gourmet cambió muchísimo su pelaje y ya no se le cae.' },
+  { n: 'Fatima R.', q: 'Todo súper fresco. A mi perrita le encanta todooo!' },
+  { n: 'Fernanda A.', q: 'Se los doy a mis perrhijos y les encanta, ningún problema intestinal.' },
+  { n: 'Lucía G.', q: 'Les encantan a mis perros. Muy buen servicio de entrega!' },
+  { n: 'Fernanda L.', q: 'A mi mascota le encanta la hora de comer.' },
 ];
+const Stars = () => (
+  <span className="rev-stars" aria-label="5 de 5 estrellas" role="img">
+    {[0, 1, 2, 3, 4].map((k) => (
+      <svg key={k} width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+    ))}
+  </span>
+);
 
 // Preguntas frecuentes (Inicio). Las respuestas salen de materiales ya aprobados por la marca.
 const FAQS = [
@@ -322,6 +332,7 @@ function CarouselDots({ targetRef, count, autoplayMs = 0 }) {
 
 export function HomePage({ setRoute }) {
   const catGridRef = useRef(null);
+  const revRef = useRef(null);
 
   // Ingredientes: líneas finas que unen cada ingrediente con el borde del plato.
   // Se calculan con las posiciones reales para que queden bien a cualquier ancho.
@@ -415,6 +426,7 @@ export function HomePage({ setRoute }) {
           <div className="ingr-head">
             <h2 className="ingr-word">ingredientes</h2>
             <p className="ingr-sub">Siete ingredientes. <em>Y ya.</em></p>
+            <p className="ingr-vet">Recetas aprobadas por nutriólogos veterinarios.</p>
           </div>
           <div className="ingr-grid" ref={ingrRef}>
             {ingrLines.box ? (
@@ -507,22 +519,27 @@ export function HomePage({ setRoute }) {
 
       <section className="section section-tight">
         <div className="container">
-          <div className="why2">
-            <div className="why2-head">
-              <div className="eyebrow">¿Por qué Doggie Gourmet?</div>
-              <h2 className="h-band">La diferencia se nota <em>en el plato.</em></h2>
+          <div className="rev">
+            <div className="rev-head">
+              <div>
+                <div className="eyebrow">Reseñas en Google</div>
+                <h2 className="h-band">Ellos ya <em>la probaron.</em></h2>
+              </div>
+              <a className="rev-score" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
+                <strong>4.9</strong>
+                <span><Stars /><small>Ver todas en Google</small></span>
+              </a>
             </div>
-            <ol className="why2-list">
-              {WHY_POINTS.map((w, k) => (
-                <li key={w.t}>
-                  <span className="why2-num">{String(k + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{w.t}</h3>
-                    <p>{w.d}</p>
-                  </div>
+            <ul className="rev-grid" ref={revRef}>
+              {REVIEWS.map((r, k) => (
+                <li className={k === 0 ? 'rev-card rev-card--lead' : 'rev-card'} key={r.n}>
+                  <Stars />
+                  <blockquote>“{r.q}”</blockquote>
+                  <cite>{r.n}<span> · Reseña en Google</span></cite>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <CarouselDots targetRef={revRef} count={REVIEWS.length} autoplayMs={6000} />
           </div>
         </div>
       </section>

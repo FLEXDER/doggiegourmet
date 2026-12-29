@@ -388,12 +388,12 @@ export function AboutPage({ setRoute }) {
               </button>
             </div>
             <div className="banner-mock">
-              <div className="banner-mock-head">▮ Programa de distribuidores</div>
+              <div className="banner-mock-head"><Icon name="store" size={16} /> Programa de distribuidores</div>
               <div className="banner-mock-row"><span>Margen mayorista</span><span>hasta 38%</span></div>
               <div className="banner-mock-row"><span>Pedido mínimo</span><span>20 unidades</span></div>
               <div className="banner-mock-row"><span>Frecuencia de resurtido</span><span>semanal</span></div>
               <div className="banner-mock-row"><span>Kit de marketing</span><span>incluido</span></div>
-              <div className="banner-mock-row"><span>Onboarding</span><span>48h</span></div>
+              <div className="banner-mock-row"><span>Respuesta a tu solicitud</span><span>48 h</span></div>
             </div>
           </div>
         </div>
