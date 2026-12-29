@@ -56,7 +56,7 @@ function LocationCard({ loc, index }) {
       <CardPhoto loc={loc} eager={index === 0} />
       <div className="puntos-card-body">
         <div className="puntos-card-cat">{loc.category}</div>
-        <h3 className="puntos-card-name">{loc.name}</h3>
+        <h2 className="puntos-card-name">{loc.name}</h2>
         {loc.rating ? (
           <div className="puntos-rating">
             <StarRow rating={loc.rating}/>

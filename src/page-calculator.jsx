@@ -306,6 +306,7 @@ Quiero entrega a domicilio.`;
                   type="range" min={limits.min} max={limits.max_slider} step="0.5" value={Math.min(peso, limits.max_slider)}
                   onChange={e => setPeso(Number(e.target.value))}
                   className="calc2-slider"
+                  aria-label="Peso en kilogramos"
                   style={{'--pct': `${((Math.min(peso, limits.max_slider) - limits.min)/(limits.max_slider - limits.min))*100}%`}}
                 />
                 <div className="calc2-weight-marks">

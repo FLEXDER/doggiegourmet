@@ -72,12 +72,12 @@ export function ProductsPage({ setRoute }) {
               <div className="cat-section-head">
                 <div>
                   <div className="num">0{idx + 1} · <span translate="no">{labels[id].toUpperCase()}</span></div>
-                  <h3>{
+                  <h2>{
                     id === 'barf' ? <>Alimento <em translate="no">BARF</em></> :
                     id === 'paletas' ? <>Paletas <em>Congeladas</em></> :
                     id === 'snacks' ? <>Snacks <em>Congelados</em></> :
                     <>Perfumes <em>para Mascotas</em></>
-                  }</h3>
+                  }</h2>
                 </div>
                 <p>{cat.title}.<br />{cat.desc}</p>
               </div>
@@ -326,17 +326,17 @@ export function AboutPage({ setRoute }) {
           <div className="about-values">
             <div className="about-value">
               <div className="num">01</div>
-              <h4>Ingredientes <em>reales, siempre</em></h4>
+              <h3>Ingredientes <em>reales, siempre</em></h3>
               <p>Si el ingrediente no nos lo comeríamos nosotros, no entra. Carnes de origen único. Verduras reales. Cero subproductos.</p>
             </div>
             <div className="about-value">
               <div className="num">02</div>
-              <h4>Lento, <em>a mano</em></h4>
+              <h3>Lento, <em>a mano</em></h3>
               <p>Lotes pequeños, todos los días. Congelamos en horas para que abras lo mismo que preparamos.</p>
             </div>
             <div className="about-value">
               <div className="num">03</div>
-              <h4>Honesto, <em>sin excepciones</em>.</h4>
+              <h3>Honesto, <em>sin excepciones</em>.</h3>
               <p>Si un lote sale corto, te avisamos. Si una receta cambia, te decimos. La salud de tu mascota se toma en serio.</p>
             </div>
           </div>
@@ -354,22 +354,22 @@ export function AboutPage({ setRoute }) {
           <div className="about-process">
             <div className="process-step">
               <div className="step">01</div>
-              <h5>Origen</h5>
+              <h3 className="process-h">Origen</h3>
               <p>Carnes y verduras locales, entregadas a diario por proveedores que conocemos por nombre.</p>
             </div>
             <div className="process-step">
               <div className="step">02</div>
-              <h5>Formulación</h5>
+              <h3 className="process-h">Formulación</h3>
               <p>Recetas balanceadas por nutriólogos veterinarios según etapa de vida y tamaño.</p>
             </div>
             <div className="process-step">
               <div className="step">03</div>
-              <h5>Porcionado</h5>
+              <h3 className="process-h">Porcionado</h3>
               <p>Porcionado a mano la misma mañana en empaques resellables grado alimenticio.</p>
             </div>
             <div className="process-step">
               <div className="step">04</div>
-              <h5>Congelado y envío</h5>
+              <h3 className="process-h">Congelado y envío</h3>
               <p>Congelado al instante y entregado en hieleras especializadas, en tu casa o en nuestros puntos de venta.</p>
             </div>
           </div>
@@ -425,7 +425,7 @@ const PRIVACY = [
 
 export function PrivacyPage() {
   return (
-    <main>
+    <>
       <div className="page-head">
         <div className="container">
           <div className="eyebrow">Legal</div>
@@ -440,7 +440,7 @@ export function PrivacyPage() {
               <li key={s.t}>
                 <span className="why2-num">{String(k + 1).padStart(2, '0')}</span>
                 <div>
-                  <h3>{s.t}</h3>
+                  <h2>{s.t}</h2>
                   {s.d.map((t) => <p key={t}>{t}</p>)}
                 </div>
               </li>
@@ -448,6 +448,6 @@ export function PrivacyPage() {
           </ol>
         </div>
       </section>
-    </main>
+    </>
   );
 }
