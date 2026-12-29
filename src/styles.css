@@ -1405,7 +1405,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   background: none; border: none; text-align: left;
 }
 .footer-link:hover { color: var(--green-soft); }
-.footer-brand img { height: 44px; margin-bottom: 16px; filter: brightness(0) invert(1); opacity: 0.92; }
+.footer-brand img { height: 44px; width: auto; margin-bottom: 16px; filter: brightness(0) invert(1); opacity: 0.92; }
 .footer-brand p { font-size: 14px; color: rgba(250,247,242,0.7); max-width: 320px; line-height: 1.6; }
 .footer-bot {
   padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
