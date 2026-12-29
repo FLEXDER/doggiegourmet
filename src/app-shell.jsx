@@ -57,7 +57,7 @@ const FAQS = [
 ].filter((f) => !f.cats || CATS_ENABLED);
 
 // Total de productos del catálogo: sale de data.js para que no se desactualice.
-const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.length, 0);
+const PRODUCT_COUNT = Object.values(PRODUCTS).reduce((n, cat) => n + cat.items.filter((i) => !i.soon).length, 0);
 
 // Carga el widget de Instagram (Behold) solo cuando su sección está por verse,
 // para que no frene la carga inicial del sitio.

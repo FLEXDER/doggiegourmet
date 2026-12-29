@@ -4,13 +4,29 @@ import { Footer, HomePage, Nav, WhatsAppFab } from './app-shell';
 
 // Cada página se descarga hasta que se visita: quien entra al Inicio ya no
 // baja el código del inventario, la calculadora ni el formulario de contacto.
-const ProductsPage = lazy(() => import('./pages-content').then((m) => ({ default: m.ProductsPage })));
-const AboutPage = lazy(() => import('./pages-content').then((m) => ({ default: m.AboutPage })));
-const PrivacyPage = lazy(() => import('./pages-content').then((m) => ({ default: m.PrivacyPage })));
-const CalculatorPage = lazy(() => import('./page-calculator').then((m) => ({ default: m.CalculatorPage })));
-const ContactPage = lazy(() => import('./page-contact').then((m) => ({ default: m.ContactPage })));
-const InventoryPage = lazy(() => import('./pages-inv').then((m) => ({ default: m.InventoryPage })));
-const PuntosVentaPage = lazy(() => import('./page-puntos').then((m) => ({ default: m.PuntosVentaPage })));
+// Con cada publicación cambian los nombres de los archivos de cada página. Si alguien
+// tiene el sitio abierto desde antes y entra a otra página, ese archivo viejo ya no
+// existe y la página se quedaba en blanco. Aquí se reintenta y, si sigue faltando,
+// se recarga el sitio una sola vez para traer la versión nueva.
+const RELOAD_KEY = 'dg-recarga-por-version';
+function lazyPage(load) {
+  return lazy(() => load()
+    .then((m) => { try { sessionStorage.removeItem(RELOAD_KEY); } catch { /* sin almacenamiento */ } return m; })
+    .catch((err) => {
+      let already = false;
+      try { already = sessionStorage.getItem(RELOAD_KEY) === '1'; sessionStorage.setItem(RELOAD_KEY, '1'); } catch { /* sin almacenamiento */ }
+      if (!already) { window.location.reload(); return new Promise(() => {}); }
+      throw err;
+    }));
+}
+
+const ProductsPage = lazyPage(() => import('./pages-content').then((m) => ({ default: m.ProductsPage })));
+const AboutPage = lazyPage(() => import('./pages-content').then((m) => ({ default: m.AboutPage })));
+const PrivacyPage = lazyPage(() => import('./pages-content').then((m) => ({ default: m.PrivacyPage })));
+const CalculatorPage = lazyPage(() => import('./page-calculator').then((m) => ({ default: m.CalculatorPage })));
+const ContactPage = lazyPage(() => import('./page-contact').then((m) => ({ default: m.ContactPage })));
+const InventoryPage = lazyPage(() => import('./pages-inv').then((m) => ({ default: m.InventoryPage })));
+const PuntosVentaPage = lazyPage(() => import('./page-puntos').then((m) => ({ default: m.PuntosVentaPage })));
 
 // Título de la pestaña por página (también es lo que se ve al compartir o guardar el enlace).
 const TITLES = {

@@ -15,6 +15,8 @@ export const PRODUCTS = {
       { id: 'barf-cats-250', hidden: true, price: 25, name: 'Gatos', tag: 'Felinos', size: '250 g', sku: 'DG-CA-250', img: 'assets/products/barf-gatos-250.webp', desc: 'Balanceado especialmente para nutrición felina, con taurina y carnes altas en proteína.' },
       { id: 'barf-premium-500', price: 60, name: 'Premium', tag: '70% Pollo / 30% Carne', size: '500 g', sku: 'DG-PR-500', img: 'assets/products/barf-premium-500.webp', desc: 'Nuestra mezcla más completa con pollo y carne de res, ideal para perros activos y de alta energía.' },
       { id: 'barf-betabel-500', price: 50, name: 'Original con Betabel', tag: 'Con betabel', size: '500 g', sku: 'DG-BT-500', img: 'assets/products/betabel-500.webp', desc: 'La receta original enriquecida con betabel para más antioxidantes y un pelaje saludable.' },
+      // Próximamente: se muestra sin precio ni botón de carrito. Al lanzarlo, quitar soon y poner price.
+      { id: 'barf-salmon-500', soon: true, name: 'Salmón', tag: 'Próximamente', size: '500 g', sku: 'DG-SA-500', img: 'assets/products/barf-salmon-500.webp', desc: 'Nueva receta a base de salmón, sin pollo ni carne de res. Muy pronto.' },
     ],
   },
   paletas: {

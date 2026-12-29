@@ -3158,3 +3158,14 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 @media (prefers-reduced-motion: reduce) {
   .nav-links .nav-link-cta, .nav-links .nav-link-cta::after, .nav-inner > div:last-child > button::after, .nav-inner > div:last-child > button { transition: opacity .2s ease; transform: none !important; }
 }
+
+/* Producto "Próximamente" */
+.product-tag.soon { background: linear-gradient(180deg, rgba(224,122,95,.92), rgba(196,98,72,.88)); color: #fff; }
+.product-card--soon .product-foot { min-height: 30px; }
+.product-soon {
+  margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border-radius: 100px; border: 1.5px solid var(--green); color: var(--green-dark);
+  font-size: 13px; font-weight: 600; letter-spacing: .01em; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.product-soon:hover { background: var(--green); color: #fff; transform: translateY(-1px); }
+@media (max-width: 640px) { .product-soon { padding: 9px 8px; white-space: nowrap; } }

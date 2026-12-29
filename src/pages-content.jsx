@@ -42,7 +42,7 @@ export function ProductsPage({ setRoute }) {
         <div className="container">
           <div className="page-head-grid">
             <div>
-              <div className="eyebrow">Catálogo · {cats.reduce((n, id) => n + PRODUCTS[id].items.length, 0)} SKUs</div>
+              <div className="eyebrow">Catálogo · {cats.reduce((n, id) => n + PRODUCTS[id].items.filter((i) => !i.soon).length, 0)} SKUs</div>
               <h1 className="h-display" style={{ fontSize: 'clamp(36px, 5vw, 64px)', marginTop: 12 }}>
                 Productos gourmet <em>buenos chicos</em>.
               </h1>
@@ -53,11 +53,11 @@ export function ProductsPage({ setRoute }) {
           </div>
           <div className="cat-tabs">
             <button className={`cat-tab ${active === 'all' ? 'active' : ''}`} onClick={() => setActive('all')}>
-              Todo <span className="cat-tab-count">{cats.reduce((n, id) => n + PRODUCTS[id].items.length, 0)}</span>
+              Todo <span className="cat-tab-count">{cats.reduce((n, id) => n + PRODUCTS[id].items.filter((i) => !i.soon).length, 0)}</span>
             </button>
             {cats.map((id) =>
             <button key={id} className={`cat-tab ${active === id ? 'active' : ''}`} onClick={() => setActive(id)}>
-                <span translate="no">{labels[id]}</span> <span className="cat-tab-count">{PRODUCTS[id].items.length}</span>
+                <span translate="no">{labels[id]}</span> <span className="cat-tab-count">{PRODUCTS[id].items.filter((i) => !i.soon).length}</span>
               </button>
             )}
           </div>
@@ -114,7 +114,7 @@ export function ProductsPage({ setRoute }) {
 
 function ProductCard({ p, category }) {
   const imgClass = category === 'perfumes' ? 'product-img tall' : (category === 'paletas' || category === 'snacks') ? 'product-img paleta' : 'product-img';
-  const tagClass = category === 'barf' ? 'product-tag green' : 'product-tag';
+  const tagClass = p.soon ? 'product-tag soon' : category === 'barf' ? 'product-tag green' : 'product-tag';
 
   // Cantidad actual en el carrito (se mantiene sincronizada vía evento global 'cart-changed')
   const [cartQty, setCartQty] = React.useState(0);
@@ -143,7 +143,7 @@ function ProductCard({ p, category }) {
   };
 
   return (
-    <article className="product-card">
+    <article className={`product-card${p.soon ? ' product-card--soon' : ''}`}>
       <div className={imgClass}>
         <span className={tagClass}>{p.tag}</span>
         <img src={p.img} alt={`${p.name} · ${p.size}`} loading="lazy" decoding="async" />
@@ -165,7 +165,12 @@ function ProductCard({ p, category }) {
             </span>
           }
         </div>
-        {cartQty === 0 ?
+        {p.soon ?
+          <a className="product-soon" target="_blank" rel="noopener noreferrer"
+            href={`https://wa.me/523318440265?text=${encodeURIComponent(`Hola, quiero que me avisen cuando salga el BARF de ${p.name}.`)}`}>
+            <Icon name="wa" size={14} /> <span>Avísame<span className="product-add-long"> cuando salga</span></span>
+          </a> :
+        cartQty === 0 ?
           <button className="product-add"
             onClick={handleAdd}
             style={{
