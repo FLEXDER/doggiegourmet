@@ -151,7 +151,7 @@ img { display: block; max-width: 100%; }
 /* ============ Typography ============ */
 .eyebrow {
   font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--green); font-weight: 600;
+  color: var(--green-dark); font-weight: 600;
 }
 .h-display {
   font-family: var(--font-display);
@@ -308,7 +308,7 @@ img { display: block; max-width: 100%; }
 .section-tight { padding: 72px 0; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
 .section-head .lead { margin-top: 12px; }
-.section-head-link { font-size: 14px; font-weight: 600; color: var(--green); display: inline-flex; align-items: center; gap: 6px; }
+.section-head-link { font-size: 14px; font-weight: 600; color: var(--green-dark); display: inline-flex; align-items: center; gap: 6px; }
 .section-head-link:hover { gap: 10px; }
 
 /* ============ Category cards (home) ============ */
@@ -441,10 +441,10 @@ img { display: block; max-width: 100%; }
 .cat-section-head .num {
   font-family: var(--font-mono); font-size: 12px; color: var(--brown-soft); letter-spacing: 0.1em;
 }
-.cat-section-head h3 {
+.cat-section-head h2 {
   font-family: var(--font-display); font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; margin-top: 8px;
 }
-.cat-section-head h3 em { font-family: var(--font-serif); font-style: italic; color: var(--green); font-weight: 400; }
+.cat-section-head h2 em { font-family: var(--font-serif); font-style: italic; color: var(--green); font-weight: 400; }
 .cat-section-head p { font-size: 14px; color: var(--brown-soft); max-width: 380px; text-align: right; }
 @media (max-width: 720px) { .cat-section-head { flex-direction: column; align-items: flex-start; } .cat-section-head p { text-align: left; } }
 
@@ -530,8 +530,8 @@ img { display: block; max-width: 100%; }
   padding: 32px 28px; background: var(--paper);
 }
 .about-value .num { font-family: var(--font-mono); font-size: 11px; color: var(--green); letter-spacing: 0.12em; }
-.about-value h4 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 16px 0 10px; }
-.about-value h4 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--green); }
+.about-value h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 16px 0 10px; }
+.about-value h3 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--green); }
 .about-value p { font-size: 14px; color: var(--brown-soft); line-height: 1.55; }
 
 .about-process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; }
@@ -539,7 +539,7 @@ img { display: block; max-width: 100%; }
 .process-step { padding: 28px 24px; border-right: 1px dashed var(--line-strong); }
 .process-step:last-child { border-right: none; }
 .process-step .step { font-family: var(--font-mono); font-size: 11px; color: var(--green); letter-spacing: 0.1em; }
-.process-step h5 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 12px 0 8px; letter-spacing: -0.01em; }
+.process-step h5, .process-step .process-h { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 12px 0 8px; letter-spacing: -0.01em; }
 .process-step p { font-size: 13px; color: var(--brown-soft); line-height: 1.5; }
 
 /* ============ INVENTORY REPORT v2 — PIN gate + POS form + Master ============ */
@@ -1395,7 +1395,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 }
 @media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer h5 {
+.footer h5, .footer .footer-h {
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
   color: rgba(250,247,242,0.5); font-weight: 600; margin-bottom: 16px;
 }
@@ -2323,21 +2323,26 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .carousel-dots {
     display: flex;
     justify-content: center;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 0;
+    margin-top: 4px;
+    margin-bottom: -8px;
   }
+  /* El punto se ve de 8 px, pero el área para tocarlo mide 24 px. */
   .carousel-dot {
+    box-sizing: content-box;
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: var(--line);
+    background-clip: content-box;
     border: none;
-    padding: 0;
+    padding: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
   .carousel-dot.is-active {
     background: var(--green);
+    background-clip: content-box;
     width: 24px;
   }
 
@@ -2981,7 +2986,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .why2-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .why2-list li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 26px 0; border-bottom: 1px solid var(--line-strong); }
 .why2-num { font-family: var(--font-serif); font-style: italic; font-size: 34px; line-height: 1; color: var(--green); }
-.why2-list h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--brown); }
+.why2-list h3, .why2-list h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--brown); }
 .why2-list p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--brown-soft); max-width: 520px; }
 
 .calc-band { position: relative; overflow: hidden; background: #5C7A2F; color: #fff; border-radius: var(--r-xl); padding: 64px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
@@ -3005,7 +3010,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
   .why2-head { position: static; }
   .why2-list li { grid-template-columns: 48px 1fr; padding: 20px 0; }
   .why2-num { font-size: 28px; }
-  .why2-list h3 { font-size: 19px; }
+  .why2-list h3, .why2-list h2 { font-size: 19px; }
   .why2-list p { font-size: 15px; }
   .calc-band { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
   .calc-band-btn { width: 100%; justify-content: center; }
@@ -3060,7 +3065,7 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .page-head .h-display em, .puntos-h1 em { letter-spacing: -0.01em; }
 .h-section { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.02; }
 .h-section em { letter-spacing: -0.01em; }
-.cat-section-head h3 { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(30px, 3.8vw, 48px); }
+.cat-section-head h2 { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(30px, 3.8vw, 48px); }
 .product-card, .about-value, .about-img-block { border-radius: var(--r-xl); }
 .product-card { overflow: hidden; }
 
@@ -3069,12 +3074,12 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .about-value { background: transparent; border: none; border-radius: 0; border-bottom: 1px solid var(--line-strong); padding: 30px 28px 30px 0; box-shadow: none; }
 .about-value + .about-value { padding-left: 28px; border-left: 1px solid var(--line-strong); }
 .about-value .num { font-family: var(--font-serif); font-style: italic; font-size: 30px; letter-spacing: 0; text-transform: none; }
-.about-value h4 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.about-value h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .about-value p { font-size: 15px; }
 .about-process { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
 .process-step { border-right: 1px solid var(--line-strong); padding: 30px 24px; }
 .process-step .step { font-family: var(--font-serif); font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none; }
-.process-step h5 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.process-step h5, .process-step .process-h { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .process-step p { font-size: 14px; }
 @media (max-width: 900px) {
   .about-value, .about-value + .about-value { padding: 24px 0; border-left: none; }

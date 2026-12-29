@@ -186,20 +186,20 @@ export function Footer({ setRoute }) {
             <p>Alimento crudo premium, paletas congeladas y perfumes para mascotas — formulado por nutriólogos veterinarios para perros que merecen lo mejor.</p>
           </div>
           <div>
-            <h5>Tienda</h5>
+            <h2 className="footer-h">Tienda</h2>
             <button className="footer-link" onClick={() => setRoute('products', 'barf')}>Alimento <span translate="no">BARF</span></button>
             <button className="footer-link" onClick={() => setRoute('products', 'paletas')}>Paletas</button>
             <button className="footer-link" onClick={() => setRoute('products', 'perfumes')}>Perfumes</button>
             <button className="footer-link" onClick={() => setRoute('calculator')}>Calculadora <span translate="no">BARF</span></button>
           </div>
           <div>
-            <h5>Negocios</h5>
+            <h2 className="footer-h">Negocios</h2>
             <button className="footer-link" onClick={() => setRoute('inventory')}>Reportar Inventario</button>
             <button className="footer-link" onClick={() => setRoute('contact')}>Ser Distribuidor</button>
             <button className="footer-link" onClick={() => setRoute('contact')}>Mayoreo</button>
           </div>
           <div>
-            <h5>Conecta</h5>
+            <h2 className="footer-h">Conecta</h2>
             <button className="footer-link" onClick={() => setRoute('about')}>Nosotros</button>
             <button className="footer-link" onClick={() => setRoute('contact')}>Contacto</button>
             <a className="footer-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

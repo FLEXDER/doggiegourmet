@@ -82,9 +82,9 @@ export function App() {
   return (
     <div className="app">
       <Nav route={route} setRoute={setRoute}/>
-      <div style={{flex: 1, minHeight: '60vh'}}>
+      <main style={{flex: 1, minHeight: '60vh'}}>
         <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-busy="true" />}>{Page}</Suspense>
-      </div>
+      </main>
       <Footer setRoute={setRoute}/>
       <WhatsAppFab route={route}/>
     </div>
