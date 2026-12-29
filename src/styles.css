@@ -3088,9 +3088,14 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 /* Banda de puntos de venta: fotos de las tiendas detrás y vidrio encima */
 .pv-band--glass { position: relative; overflow: hidden; background: #2f3f17; color: #fff; padding: 64px 56px; min-height: 380px; }
 .pv-band--glass > div:not(.pv-band-bg), .pv-band--glass > .btn { position: relative; z-index: 1; }
-.pv-band-bg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.pv-band-bg img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.pv-band-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(38,52,18,.94) 0%, rgba(47,63,23,.82) 45%, rgba(47,63,23,.5) 100%); }
+.pv-band-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 90% at 88% 8%, rgba(243,231,184,.38), rgba(243,231,184,0) 62%),
+    radial-gradient(50% 80% at 100% 100%, rgba(233,162,59,.26), rgba(233,162,59,0) 60%),
+    radial-gradient(55% 85% at 0% 100%, rgba(20,30,8,.55), rgba(20,30,8,0) 65%),
+    linear-gradient(118deg, #2c3b15 0%, #4a6325 46%, #73963C 100%);
+}
 .pv-band--glass .eyebrow { color: #F3E7B8; }
 .pv-band--glass .h-band { color: #fff; }
 .pv-band--glass .h-band em { color: #F3E7B8; }
@@ -3110,8 +3115,6 @@ textarea.field-input { min-height: 130px; padding: 14px 16px; resize: vertical; 
 .pv-band-btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.18)); transform: translateY(-1px); }
 @media (max-width: 900px) {
   .pv-band--glass { padding: 40px 24px; min-height: 0; }
-  .pv-band-bg { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-  .pv-band-bg::after { background: linear-gradient(180deg, rgba(38,52,18,.9), rgba(47,63,23,.72)); }
   .pv-band-btn { width: 100%; justify-content: center; }
 }
 
