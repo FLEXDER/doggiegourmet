@@ -1,5 +1,5 @@
 import { useState as uSC, useMemo as uMC, useEffect as uEC, useRef as uRC } from 'react';
-import { BREEDS, CAT_BREEDS, FEEDING_TABLE, ACTIVITY_MULT } from './data';
+import { BREEDS, CAT_BREEDS, CATS_ENABLED, FEEDING_TABLE, ACTIVITY_MULT } from './data';
 import { Icon } from './icon';
 
 /* ============================================================
@@ -81,7 +81,7 @@ function suggestProduct(peso, especie) {
 const ESPECIES = [
   { id: 'perro', label: 'Perro' },
   { id: 'gato', label: 'Gato' },
-];
+].filter((e) => e.id !== 'gato' || CATS_ENABLED);
 
 const EDADES = [
   { id: 'cachorro', label: 'Cachorro', sub: '2 a 6 meses', icon: 'paw' },
@@ -287,13 +287,15 @@ Quiero entrega a domicilio.`;
         <div className="calc2-stage">
           {step === 0 && (
             <Step key="s0" title="¿Cuánto pesa tu mascota?" hint="Si no estás seguro, está bien aproximar.">
-              <div className="calc2-species">
+{ESPECIES.length > 1 && (
+                            <div className="calc2-species">
                 {ESPECIES.map(e => (
                   <button key={e.id} className={`calc2-species-pill ${especie === e.id ? 'active' : ''}`} onClick={() => setEspecie(e.id)}>
                     {e.label}
                   </button>
                 ))}
               </div>
+              )}
               <div className="calc2-weight-display">
                 <span className="calc2-weight-num">{peso}</span>
                 <span className="calc2-weight-unit">kg</span>
