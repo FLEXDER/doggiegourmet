@@ -29,19 +29,31 @@ function StarRow({ rating }) {
   return <span className="puntos-stars">{stars}</span>;
 }
 
+// La foto de cada tienda se pide hasta que la tarjeta está por entrar a la pantalla
+// (la primera sí se carga de inmediato). Antes se bajaban las ocho al abrir la página.
+function CardPhoto({ loc, eager }) {
+  const ref = useRefP(null);
+  const [show, setShow] = useStateP(eager || !('IntersectionObserver' in window));
+  useEffectP(() => {
+    if (show || !ref.current) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setShow(true); io.disconnect(); }
+    }, { rootMargin: '400px' });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [show]);
+  const style = !loc.image
+    ? { backgroundImage: "url('assets/brand/isotipo.webp')", backgroundSize: '22%', backgroundColor: '#EAF0DC' }
+    : show ? { backgroundImage: `url('${loc.image}')` } : { backgroundColor: '#EAF0DC' };
+  return <div ref={ref} className="puntos-card-img" style={style} role="img" aria-label={loc.name} />;
+}
+
 function LocationCard({ loc, index }) {
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc.address + ', ' + loc.city)}`;
   return (
     <article className={`puntos-card ${loc.featured ? 'is-featured' : ''}`} data-index={index}>
       {loc.featured && <span className="puntos-badge">Catálogo completo</span>}
-      <div
-        className="puntos-card-img"
-        style={loc.image
-          ? { backgroundImage: `url('${loc.image}')` }
-          : { backgroundImage: "url('assets/brand/isotipo.png')", backgroundSize: '22%', backgroundColor: '#EAF0DC' }}
-        role="img"
-        aria-label={loc.name}
-      />
+      <CardPhoto loc={loc} eager={index === 0} />
       <div className="puntos-card-body">
         <div className="puntos-card-cat">{loc.category}</div>
         <h3 className="puntos-card-name">{loc.name}</h3>
