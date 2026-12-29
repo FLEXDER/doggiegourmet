@@ -576,11 +576,7 @@ export function HomePage({ setRoute }) {
       <section className="section section-tight">
         <div className="container">
           <div className="pv-band pv-band--glass">
-            <div className="pv-band-bg" aria-hidden="true">
-              {['kainu-pet', 'mona-ramona', 'venelatto', 'wuftown'].map((id) => (
-                <img key={id} src={`assets/locations/thumb/${id}.webp`} alt="" loading="lazy" decoding="async" />
-              ))}
-            </div>
+            <div className="pv-band-bg" aria-hidden="true" />
             <div>
               <div className="eyebrow">También en tienda</div>
               <h2 className="h-band">Encuéntranos en <em>{LOCATIONS.length} puntos de venta.</em></h2>
