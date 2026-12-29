@@ -128,12 +128,7 @@ export function PuntosVentaPage({ setRoute }) {
   return (
     <div className="puntos-page">
       {/* Hero */}
-      <section className="puntos-hero puntos-hero--glass">
-        <div className="pv-band-bg" aria-hidden="true">
-          {['kainu-pet', 'mona-ramona', 'venelatto', 'wuftown'].map((id) => (
-            <img key={id} src={`assets/locations/${id}.webp`} alt="" decoding="async" />
-          ))}
-        </div>
+      <section className="puntos-hero">
         <div className="container">
           <div className="puntos-hero-inner">
             <div className="puntos-eyebrow">
