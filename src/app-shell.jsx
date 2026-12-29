@@ -444,7 +444,7 @@ export function HomePage({ setRoute }) {
       <section className="section section-tight">
         <div className="container">
           <div className="eat-band">
-            <img src="assets/home/comiendo.webp" alt="Akira comiendo su plato de BARF" loading="lazy" decoding="async" />
+            <img src="assets/home/comiendo-2x.webp" srcSet="assets/home/comiendo.webp 1400w, assets/home/comiendo-2x.webp 2400w" sizes="(max-width: 700px) 240vw, 100vw" alt="Akira comiendo su plato de BARF" loading="lazy" decoding="async" />
             <div className="eat-band-text">
               <h2>Plato limpio, <em>todos los días.</em></h2>
               <p>Descongela solo lo que vas a usar, sirve y listo.</p>
