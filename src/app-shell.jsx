@@ -130,7 +130,7 @@ export function Nav({ route, setRoute }) {
       <header className={`nav ${route === 'home' ? 'nav--home' : ''} ${overHero && !open ? 'nav--over' : ''}`}>
         <div className="container nav-inner">
           <div className="nav-brand" onClick={() => {setRoute('home');setOpen(false);}}>
-            <img src="assets/brand/isotipo.png" alt="Doggie Gourmet" />
+            <img src="assets/brand/isotipo.webp" alt="Doggie Gourmet" width="125" height="200" />
             <div>
               <div className="nav-brand-text">Doggie Gourmet</div>
               <div className="nav-brand-sub">Alimento · Estilo de vida</div>
@@ -182,7 +182,7 @@ export function Footer({ setRoute }) {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="assets/brand/logo.png" alt="Doggie Gourmet" />
+            <img src="assets/brand/logo.webp" alt="Doggie Gourmet" width="440" height="169" loading="lazy" decoding="async" />
             <p>Alimento crudo premium, paletas congeladas y perfumes para mascotas — formulado por nutriólogos veterinarios para perros que merecen lo mejor.</p>
           </div>
           <div>
@@ -578,7 +578,7 @@ export function HomePage({ setRoute }) {
           <div className="pv-band pv-band--glass">
             <div className="pv-band-bg" aria-hidden="true">
               {['kainu-pet', 'mona-ramona', 'venelatto', 'wuftown'].map((id) => (
-                <img key={id} src={`assets/locations/${id}.webp`} alt="" loading="lazy" decoding="async" />
+                <img key={id} src={`assets/locations/thumb/${id}.webp`} alt="" loading="lazy" decoding="async" />
               ))}
             </div>
             <div>
